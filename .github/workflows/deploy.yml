@@ -38,6 +38,12 @@ jobs:
         if: "!startsWith(steps.head.outputs.msg, 'deploy:')"
         run: mv _diuci-core ../diuci-core
 
+      - name: 构建统一核心
+        if: "!startsWith(steps.head.outputs.msg, 'deploy:')"
+        run: |
+          npm --prefix ../diuci-core ci
+          npm --prefix ../diuci-core run build
+
       - name: 校验已提交 vendor 与锁
         if: "!startsWith(steps.head.outputs.msg, 'deploy:')"
         run: npm run check:core
