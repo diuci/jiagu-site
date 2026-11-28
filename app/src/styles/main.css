@@ -1,3 +1,10 @@
+/* 无 JS / 爬虫可见的静态首页正文；Vue 挂载后由游戏界面替换。 */
+.seo-shell{max-width:760px;margin:0 auto;padding:24px 20px 48px;font-family:var(--serif);line-height:1.9}
+.seo-shell h1{font-family:var(--round);font-size:30px;margin:0 0 8px}
+.seo-shell h2{font-family:var(--round);font-size:20px;margin:24px 0 6px}
+.seo-shell p{margin:8px 0;color:var(--ink-soft)}
+.seo-shell a{color:var(--cinnabar)}
+
 /* 画甲骨 · 站点级样式。
    颜色一律走 tokens.css 的变量，本文件不定义也不抄色值（规范 §1）。
    本站独有的语义色用 var() 指过来：

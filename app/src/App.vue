@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import TopNav from './components/TopNav.vue'
-import SiteFooter from './components/SiteFooter.vue'
-import TabBar from './components/TabBar.vue'
+import SiteHeader from '../../vendor/diuci-core/components/SiteHeader.vue'
+import SiteFooter from '../../vendor/diuci-core/components/SiteFooter.vue'
+import MobileTabBar from '../../vendor/diuci-core/components/MobileTabBar.vue'
 import GameView from './components/GameView.vue'
 import AboutView from './components/AboutView.vue'
 
@@ -10,7 +10,7 @@ const tab = ref<'daily' | 'practice' | 'about'>('daily')
 </script>
 
 <template>
-  <TopNav />
+  <SiteHeader current-site="jiagu" />
   <div class="app">
     <nav class="tabs">
       <button :class="{ on: tab === 'daily' }" @click="tab = 'daily'">每日题</button>
@@ -23,6 +23,6 @@ const tab = ref<'daily' | 'practice' | 'about'>('daily')
       <AboutView v-else />
     </main>
   </div>
-  <SiteFooter />
-  <TabBar />
+  <SiteFooter current-site="jiagu" left-html='<a href="https://diuci.com/">丢词夺理 diuci.com</a> · 字条来自 chinese-oracle-bone-script · 注释 CC BY 4.0 · 代码 MIT' />
+  <MobileTabBar current-site="jiagu" />
 </template>

@@ -19,15 +19,11 @@ import { fileURLToPath } from 'node:url'
 const HERE = dirname(fileURLToPath(import.meta.url))
 const DIST = resolve(HERE, '../app/dist')
 const STYLES = resolve(HERE, '../app/src/styles/main.css')
-const TOKENS = resolve(HERE, '../app/src/styles/tokens.css')
-const TITLE = '画甲骨 · 丢词夺理'
+const TOKENS = resolve(HERE, '../vendor/diuci-core/styles/tokens.css')
+const TITLE = '画甲骨 · 看今字画甲骨，猜古文字 | 丢词夺理'
 
-// 与主站 _deploy/ui/tokens.css 逐值一致（宣纸色 + 朱砂）。
-// 2026-10-19：这几个值原本要求写在 src/styles/main.css 的 :root 里，
-// 那是接入全站 UI 体系之前的做法 —— 本站现在把 tokens.css 原样引入，
-// 令牌的正本是 _deploy/ui/tokens.css，副本由 check-ui.mjs 按 sha256 守。
-// 所以这里改成核对 tokens.css 本身，不再要求 main.css 重复定义一遍
-// （重复定义正是规范 §1 明令禁止的）。
+// 与 diuci-core/styles/tokens.css 的设计令牌一致（宣纸色 + 朱砂）。
+// 本站直接消费统一核心快照，不重复定义站点级令牌。
 const LIGHT = {
   '--paper': '#f4ede0',
   '--ink': '#241f1a',

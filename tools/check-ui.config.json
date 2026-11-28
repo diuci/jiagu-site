@@ -1,89 +1,20 @@
 {
-    "tokens":  "app/src/styles/tokens.css",
-    "tokensSha256":  "1dc7fa43afa870c3fde8b52f9e2b90b23d819d37dadde3dc79e1bdb6d5ae1985",
-    "css":  [
-                "app/src/styles/main.css",
-                "app/src/App.vue",
-                "app/src/components/TopNav.vue",
-                "app/src/components/SiteFooter.vue"
-            ],
-    "nav":  [
-                {
-                    "file":  "app/src/components/TopNav.vue",
-                    "start":  "\u003cnav class=\"dc-nav\"\u003e",
-                    "end":  "\u003c/nav\u003e"
-                }
-            ],
-    "footer":  [
-                   {
-                       "file":  "app/src/components/SiteFooter.vue",
-                       "start":  "\u003cfooter class=\"dc-foot\"\u003e",
-                       "end":  "\u003c/footer\u003e"
-                   }
-               ],
-    "sidebar":  [
-
-                ],
-    "parkOrder":  [
-                      {
-                          "file":  "app/src/components/TopNav.vue",
-                          "start":  "\u003cnav class=\"dc-nav\"\u003e",
-                          "end":  "\u003c/nav\u003e"
-                      },
-                      {
-                          "file":  "app/src/components/SiteFooter.vue",
-                          "start":  "\u003cfooter class=\"dc-foot\"\u003e",
-                          "end":  "\u003c/footer\u003e"
-                      }
-                  ],
-    "legalLinks":  [
-                       "/legal"
-                   ],
-    "parks":  [
-                  "首页",
-                  "学古诗",
-                  "画甲骨",
-                  "连词",
-                  "猜谜",
-                  "汉兜",
-                  "月冕",
-                  "大作战"
-              ],
-    "themeBtnClass":  "dc-theme-btn",
-    "sidebarSelectors":  [
-                             ".dc-sidebar",
-                             ".VPSidebar"
-                         ],
-    "tabbarFiles":  [
-                        "core/tabbar.json"
-                    ],
-    "chrome":  {
-                   "noBlankLinks":  [
-                                        "app/src/components/TopNav.vue",
-                                        "app/src/components/SiteFooter.vue",
-                                        "app/src/components/TabBar.vue",
-                                        "app/src/App.vue"
-                                    ],
-                   "mustContain":  [
-                                       {
-                                           "file":  "app/src/components/TopNav.vue",
-                                           "needle":  [
-                                                          "dc-nav-in",
-                                                          "dc-brand-tx",
-                                                          "dc-brand-s"
-                                                      ]
-                                       },
-                                       {
-                                           "file":  "app/src/App.vue",
-                                           "needle":  "TabBar"
-                                       }
-                                   ],
-                   "forbid":  [
-                                  {
-                                      "file":  "app/src/components/TopNav.vue",
-                                      "needle":  "width:30px",
-                                      "why":  "印章尺寸以 core/chrome.css 为准（40px 渐变印）"
-                                  }
-                              ]
-               }
+  "currentSite": "jiagu",
+  "shell": "spa",
+  "html": ["app/index.html"],
+  "dist": "app/dist",
+  "publicDir": "app/public",
+  "css": ["app/src/styles/main.css", "app/src/App.vue"],
+  "appFiles": ["app/src/App.vue", "app/src/main.ts", "app/src/components/AboutView.vue"],
+  "required": [
+    { "file": "app/src/App.vue", "needles": ["SiteHeader", "SiteFooter", "MobileTabBar", "每日题", "自由练习", "关于"] }
+  ],
+  "seo": {
+    "title": "画甲骨 · 看今字画甲骨，猜古文字 | 丢词夺理",
+    "description": "画甲骨：看今字画它的甲骨形，也可以看甲骨形猜字。每日一题、自由练习，在涂画中认识甲骨文。",
+    "canonical": "https://jiagu.diuci.com/",
+    "schemaType": "Game",
+    "bodyHtml": "<main class=\"dc-page-in seo-shell\"><h1>画甲骨</h1><p>看今字，画它的甲骨形；也可以看甲骨形猜字。每天打开练一个。</p><section><h2>每日题</h2><p>跟随当天字的标准笔顺描红，提交后对照甲骨形与今字。</p></section><section><h2>自由练习</h2><p>按字库筛选，切换画字与猜字，反复练习甲骨文识读。</p></section></main>",
+    "urls": ["https://jiagu.diuci.com/"]
+  }
 }

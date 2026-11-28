@@ -27,6 +27,20 @@ jobs:
         id: head
         run: echo "msg=$(git log -1 --pretty=%s)" >> "$GITHUB_OUTPUT"
 
+      - name: 检出统一核心
+        if: "!startsWith(steps.head.outputs.msg, 'deploy:')"
+        uses: actions/checkout@v5
+        with:
+          repository: diuci/diuci-core
+          path: _diuci-core
+
+      - name: 将核心放到同步脚本约定位置
+        if: "!startsWith(steps.head.outputs.msg, 'deploy:')"
+        run: mv _diuci-core ../diuci-core
+
+      - name: 校验已提交 vendor 与锁
+        if: "!startsWith(steps.head.outputs.msg, 'deploy:')"
+        run: npm run check:core
       - name: 设置 Node
         if: "!startsWith(steps.head.outputs.msg, 'deploy:')"
         uses: actions/setup-node@v4
@@ -84,8 +98,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # dist 与源码并存于 main：源码在 app/、tools/，产物在根的 index.html、assets/、glyphs/…
-          cp -r app/dist/. .
+          # 只刷新白名单生成路径，并清理旧资源，避免叠加式部署留下陈旧文件。
+          npm run sync:pages
+          npm run check:pages
           git add -A
           # 产物与上次部署字节相同时没有变更可提交——空提交也照落：它标记
           # 「这次部署发生过」，deploy: 守卫会让下一条流水线整条跳过。
