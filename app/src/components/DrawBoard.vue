@@ -163,7 +163,7 @@ function submit() {
 }
 .tools { display: flex; gap: 10px; }
 .tbtn {
-  padding: 7px 16px; border: 1px solid var(--line); border-radius: 9px;
+  min-height:var(--dc-tap-h); padding:8px 16px; border: 1px solid var(--line); border-radius:12px;
   background: var(--surface-hi); color: var(--ink);
   font-size: 14px; cursor: pointer; font-family: var(--round);
 }

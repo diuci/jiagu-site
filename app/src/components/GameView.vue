@@ -156,7 +156,7 @@ function nextChar() {
 <style scoped>
 .filter, .levels { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
 .filter button, .levels button {
-  padding: 4px 11px; border: 1px solid var(--line); border-radius: 8px;
+  min-height:36px; padding: 6px 12px; border: 1px solid var(--line); border-radius:10px;
   background: var(--surface-hi); color: var(--ink);
   font-size: 14px; cursor: pointer; font-family: var(--round);
 }
