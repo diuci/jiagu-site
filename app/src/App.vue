@@ -23,6 +23,6 @@ const tab = ref<'daily' | 'practice' | 'about'>('daily')
       <AboutView v-else />
     </main>
   </div>
-  <SiteFooter current-site="jiagu" left-html='<a href="https://diuci.com/">丢词夺理 diuci.com</a> · 字条来自 chinese-oracle-bone-script · 注释 CC BY 4.0 · 代码 MIT' />
+  <SiteFooter />
   <MobileTabBar current-site="jiagu" />
 </template>
