@@ -22,8 +22,9 @@ body {
   color: var(--ink);
   font-family: var(--round);
 }
-.app { max-width: 640px; margin: 0 auto; padding: 12px 16px 24px; }
-.hdr h1 { margin: 0; font-size: 28px; letter-spacing: 2px; font-family: var(--serif); }
+.app { max-width: var(--dc-container); margin: 0 auto; padding: 12px var(--dc-gutter) 24px; }
+.app > * { max-width: 760px; margin-inline: auto; }
+.hdr h1 { margin: 0; font-size: var(--dc-fs-h1); letter-spacing: .02em; font-family: var(--dc-font-heading); }
 .hdr .sub { margin: 4px 0 0; color: var(--ink-faint); font-size: 14px; }
 .tabs { display: flex; gap: 8px; margin: 14px 0; }
 .tabs button {
