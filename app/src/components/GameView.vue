@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { store, startDaily, startPractice, pick, submitDraw, corpus } from '../logic/store'
 import { scoreDraw, judge, strokeToPrim } from '../logic/draw.mjs'
 import DrawBoard from './DrawBoard.vue'
@@ -13,14 +13,39 @@ const style = ref<'draw' | 'guess'>('draw')
 const level = ref<'trace' | 'copy' | 'free'>('copy') // 每日题固定 copy（描红主力档），练习可换
 
 const types = computed(() => Array.from(new Set(corpus.chars.map((c) => c.type))))
+const activeType = ref<string>('全部')
 
-const glyphUrl = computed(() => (store.char ? '/glyphs/' + store.char.glyph : ''))
+// 模式由挂载时的 tab 决定（App 用 :key="tab" 重挂本组件）。store 里 mode 必须跟着切，
+// 否则练习页还带着 daily 的计分闸门，练习也没法计分（P2-05）。
+if (mode === 'daily') startDaily()
+else startPractice()
+
+// 字形图加载失败：给出可见提示 + 重试（换 query 强制浏览器重新取图）。
+const glyphRetry = ref(0)
+const glyphFailed = ref(false)
+const glyphUrl = computed(() => {
+  if (!store.char) return ''
+  const base = '/glyphs/' + store.char.glyph
+  return glyphRetry.value ? base + '?r=' + glyphRetry.value : base
+})
 const scanUrl = computed(() => (store.char?.scan ? '/glyphs/' + store.char.scan : ''))
+function onGlyphError() { glyphFailed.value = true }
+function retryGlyph() {
+  glyphFailed.value = false
+  glyphRetry.value += 1
+}
+// 换字后旧图的失败提示不再适用，重开一轮
+watch(() => store.char?.id, () => {
+  glyphFailed.value = false
+  glyphRetry.value = 0
+})
 
 const explanation = computed(() => {
   const c = store.char
   if (!c) return ''
-  return '「' + c.char + '」属「' + c.type + '」类，难度 ' + '★'.repeat(c.difficulty) + '。甲骨形的推演见内容仓字条。'
+  // README 承诺逐字公开 era/license（P2-09）：答完必须能看到本字依据。
+  return '「' + c.char + '」属「' + c.type + '」类，难度 ' + '★'.repeat(c.difficulty)
+    + '。' + c.era + ' · ' + c.license + '。甲骨形的推演见内容仓字条。'
 })
 
 // ---- 画字流 ----
@@ -48,21 +73,38 @@ function retryDraw() {
   drawStrokes.value = 0
 }
 
+function chooseType(t: string) {
+  activeType.value = t
+  startPractice(t === '全部' ? undefined : t)
+}
+function nextPractice() {
+  startPractice(activeType.value === '全部' ? undefined : activeType.value)
+}
 function nextChar() {
   retryDraw()
   if (mode === 'daily') startDaily()
-  else startPractice()
+  else nextPractice()
 }
 </script>
 
 <template>
   <div class="game">
+    <p v-if="glyphFailed" class="img-error">
+      字形没加载上，<button type="button" @click="retryGlyph">重试</button>
+    </p>
     <div v-if="mode === 'practice'" class="filter">
       <span>玩法：</span>
-      <button :class="{ on: style === 'draw' }" @click="style = 'draw'">画字</button>
-      <button :class="{ on: style === 'guess' }" @click="style = 'guess'">猜字</button>
+      <button :class="{ on: style === 'draw' }" :aria-pressed="style === 'draw'" @click="style = 'draw'">画字</button>
+      <button :class="{ on: style === 'guess' }" :aria-pressed="style === 'guess'" @click="style = 'guess'">猜字</button>
       <span class="sep">字类：</span>
-      <button v-for="t in types" :key="t" @click="startPractice(t)">{{ t }}</button>
+      <button :class="{ on: activeType === '全部' }" :aria-pressed="activeType === '全部'" @click="chooseType('全部')">全部</button>
+      <button
+        v-for="t in types"
+        :key="t"
+        :class="{ on: activeType === t }"
+        :aria-pressed="activeType === t"
+        @click="chooseType(t)"
+      >{{ t }}</button>
     </div>
 
     <!-- ============ 画字 ============ -->
@@ -82,6 +124,7 @@ function nextChar() {
           :level="mode === 'daily' ? 'copy' : level"
           :disabled="!!drawVerdict"
           @submit="onDrawSubmit"
+          @glyph-error="onGlyphError"
         />
       </div>
 
@@ -99,7 +142,7 @@ function nextChar() {
             <figcaption>我画的</figcaption>
           </figure>
           <figure>
-            <img :src="glyphUrl" :alt="store.char?.char + ' 的渲染字形'" class="tri-img" />
+            <img :src="glyphUrl" :alt="store.char?.char + ' 的渲染字形'" class="tri-img" @error="onGlyphError" />
             <figcaption>示意形</figcaption>
           </figure>
           <figure v-if="scanUrl">
@@ -112,14 +155,15 @@ function nextChar() {
       <div class="bar">
         <span v-if="mode === 'practice'">连击 {{ store.streak }}</span>
         <span>已解 {{ store.solved }}</span>
-        <button v-if="drawVerdict" @click="nextChar">下一字</button>
+        <!-- P2-05：每日题当天只有一字，不给「下一字」，避免重复提交刷分 -->
+        <button v-if="mode === 'practice' && drawVerdict" @click="nextChar">下一字</button>
       </div>
     </template>
 
     <!-- ============ 猜字（自由练习保留，拍板 2 方案 B） ============ -->
     <template v-else>
       <div class="board">
-        <img :src="glyphUrl" :alt="store.char ? store.char.char + ' 的甲骨形' : '甲骨形'" class="glyph" />
+        <img :src="glyphUrl" :alt="store.char ? store.char.char + ' 的甲骨形' : '甲骨形'" class="glyph" @error="onGlyphError" />
         <p class="q">这是哪个现代汉字？</p>
       </div>
 
@@ -147,7 +191,7 @@ function nextChar() {
       <div class="bar">
         <span>连击 {{ store.streak }}</span>
         <span>已解 {{ store.solved }}</span>
-        <button @click="startPractice()">下一字</button>
+        <button @click="nextPractice">下一字</button>
       </div>
     </template>
   </div>
@@ -169,4 +213,9 @@ function nextChar() {
 .tri-img { width: 96px; height: 96px; object-fit: contain; background: var(--paper-2); border-radius: 8px; border: 1px solid var(--line); }
 figcaption { font-size: 12px; color: var(--ink-faint); margin-top: 4px; }
 .sim { color: var(--ink-faint); font-size: 13px; }
+.img-error { margin: 0 0 10px; color: var(--c-primary); font-size: 14px; }
+.img-error button {
+  min-height: 36px; padding: 4px 10px; border: 1px solid var(--c-primary); border-radius: 8px;
+  background: var(--paper); color: var(--c-primary); cursor: pointer; font-family: var(--round);
+}
 </style>

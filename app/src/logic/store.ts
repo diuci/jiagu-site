@@ -34,6 +34,8 @@ interface State {
   correct: boolean
   streak: number
   solved: number
+  // 每日题当天是否已计过分（P2-05：同一天重复提交不再累加 solved/streak）
+  scoredDay: string | null
 }
 
 function load() {
@@ -54,6 +56,7 @@ const state: State = reactive({
   correct: false,
   streak: 0,
   solved: 0,
+  scoredDay: null,
 })
 
 // 初始化每日题
@@ -62,11 +65,21 @@ Object.assign(state, { char: load().char, choices: load().choices })
 export function startDaily() {
   const r = load()
   state.mode = 'daily'
+  state.day = dayKey(new Date())
   state.char = r.char
   state.choices = r.choices
   state.picked = null
   state.answered = false
   state.correct = false
+}
+
+// 计分闸门（P2-05）：每日题当天只计一次，练习不限次。
+// solved 不在 startDaily 里清零——同一天换页/重开题面都不能靠刷分累加。
+function canScore() {
+  if (state.mode !== 'daily') return true
+  if (state.scoredDay === state.day) return false
+  state.scoredDay = state.day
+  return true
 }
 
 // 自由练习：按字类/难度筛一个目标字（简单起见随机取一个）
@@ -90,22 +103,24 @@ export function pick(choice: string) {
   state.picked = choice
   state.answered = true
   state.correct = isCorrect(choice, state.char)
-  if (state.correct) {
-    state.streak += 1
-    state.solved += 1
-  } else {
+  if (!state.correct) {
     state.streak = 0
+    return
   }
+  if (!canScore()) return // 当天已计过分：答案照常反馈，计数不再涨
+  state.streak += 1
+  state.solved += 1
 }
 
 /** 画字提交：相似度与过/不过由 draw.mjs 判定，这里只管连击/进度。 */
 export function submitDraw(_sim: number, pass: boolean) {
-  if (pass) {
-    state.streak += 1
-    state.solved += 1
-  } else {
+  if (!pass) {
     state.streak = 0
+    return
   }
+  if (!canScore()) return
+  state.streak += 1
+  state.solved += 1
 }
 
 export const store = readonly(state)
