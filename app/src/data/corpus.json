@@ -12035,8 +12035,8 @@
   ],
   "history": {
     "since": "2026-10-14",
-    "through": "2026-12-02",
-    "added": 4,
+    "through": "2026-12-11",
+    "added": 9,
     "days": [
       {
         "day": "2026-10-14",
@@ -12237,6 +12237,42 @@
       {
         "day": "2026-12-02",
         "id": "hai"
+      },
+      {
+        "day": "2026-12-03",
+        "id": "you"
+      },
+      {
+        "day": "2026-12-04",
+        "id": "jing2"
+      },
+      {
+        "day": "2026-12-05",
+        "id": "yu2"
+      },
+      {
+        "day": "2026-12-06",
+        "id": "fa"
+      },
+      {
+        "day": "2026-12-07",
+        "id": "zhou2"
+      },
+      {
+        "day": "2026-12-08",
+        "id": "wu2"
+      },
+      {
+        "day": "2026-12-09",
+        "id": "qi3"
+      },
+      {
+        "day": "2026-12-10",
+        "id": "tian"
+      },
+      {
+        "day": "2026-12-11",
+        "id": "yang"
       }
     ],
     "chars": {
@@ -14162,6 +14198,231 @@
         "tags": [
           "亥",
           "数目"
+        ],
+        "license": "public-domain",
+        "author": "佚名",
+        "era": "商",
+        "authorDied": null,
+        "authorEraEnd": -1300
+      },
+      "you": {
+        "id": "you",
+        "char": "佑",
+        "type": "抽象",
+        "subtype": "基本",
+        "difficulty": 1,
+        "glyph": "抽象/you.png",
+        "scan": "抽象/you-scan.png",
+        "scanKind": "obimd",
+        "glyphFingerprint": "3c99e9dda8540722",
+        "strokeCount": 7,
+        "strokes": [
+          [
+            "line",
+            256,
+            140,
+            256,
+            360
+          ],
+          [
+            "line",
+            200,
+            180,
+            312,
+            180
+          ],
+          [
+            "line",
+            230,
+            140,
+            282,
+            140
+          ]
+        ],
+        "tags": [
+          "佑",
+          "抽象"
+        ],
+        "license": "public-domain",
+        "author": "佚名",
+        "era": "商",
+        "authorDied": null,
+        "authorEraEnd": -1300
+      },
+      "jing2": {
+        "id": "jing2",
+        "char": "京",
+        "type": "自然现象",
+        "subtype": "自然",
+        "difficulty": 1,
+        "glyph": "自然现象/jing2.png",
+        "scan": "自然现象/jing2-scan.png",
+        "scanKind": "obimd",
+        "glyphFingerprint": "3c99e9dda8540722",
+        "strokeCount": 8,
+        "strokes": [
+          [
+            "line",
+            256,
+            140,
+            256,
+            360
+          ],
+          [
+            "line",
+            200,
+            180,
+            312,
+            180
+          ],
+          [
+            "line",
+            230,
+            140,
+            282,
+            140
+          ]
+        ],
+        "tags": [
+          "京",
+          "自然"
+        ],
+        "license": "public-domain",
+        "author": "佚名",
+        "era": "商",
+        "authorDied": null,
+        "authorEraEnd": -1300
+      },
+      "wu2": {
+        "id": "wu2",
+        "char": "五",
+        "type": "数目",
+        "subtype": "基本",
+        "difficulty": 1,
+        "glyph": "数目/wu2.png",
+        "scan": "数目/wu2-scan.png",
+        "scanKind": "obimd",
+        "glyphFingerprint": "29bdeb6692deb862",
+        "strokeCount": 4,
+        "strokes": [
+          [
+            "line",
+            170,
+            200,
+            342,
+            200
+          ],
+          [
+            "line",
+            342,
+            200,
+            312,
+            330
+          ]
+        ],
+        "tags": [
+          "五",
+          "数目"
+        ],
+        "license": "public-domain",
+        "author": "佚名",
+        "era": "商",
+        "authorDied": null,
+        "authorEraEnd": -1300
+      },
+      "qi3": {
+        "id": "qi3",
+        "char": "乞",
+        "type": "抽象",
+        "subtype": "基本",
+        "difficulty": 1,
+        "glyph": "抽象/qi3.png",
+        "scan": "抽象/qi3-scan.png",
+        "scanKind": "obimd",
+        "glyphFingerprint": "3c99e9dda8540722",
+        "strokeCount": 3,
+        "strokes": [
+          [
+            "line",
+            256,
+            140,
+            256,
+            360
+          ],
+          [
+            "line",
+            200,
+            180,
+            312,
+            180
+          ],
+          [
+            "line",
+            230,
+            140,
+            282,
+            140
+          ]
+        ],
+        "tags": [
+          "乞",
+          "抽象"
+        ],
+        "license": "public-domain",
+        "author": "佚名",
+        "era": "商",
+        "authorDied": null,
+        "authorEraEnd": -1300
+      },
+      "tian": {
+        "id": "tian",
+        "char": "天",
+        "type": "自然现象",
+        "subtype": "天体",
+        "difficulty": 2,
+        "glyph": "自然现象/tian.png",
+        "scan": "自然现象/tian-scan.png",
+        "scanKind": "obimd",
+        "glyphFingerprint": "b5f717bed8e760ff",
+        "strokeCount": 4,
+        "strokes": [
+          [
+            "dot",
+            256,
+            130,
+            12
+          ],
+          [
+            "circle",
+            256,
+            185,
+            25
+          ],
+          [
+            "line",
+            256,
+            210,
+            256,
+            350
+          ],
+          [
+            "line",
+            256,
+            255,
+            196,
+            295
+          ],
+          [
+            "line",
+            256,
+            255,
+            316,
+            295
+          ]
+        ],
+        "tags": [
+          "天",
+          "天体"
         ],
         "license": "public-domain",
         "author": "佚名",
