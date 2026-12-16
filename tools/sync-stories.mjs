@@ -30,6 +30,7 @@ function shell({ title, desc, canonical, body, jsonLd }) {
 <link rel="stylesheet" href="/stories/stories.css">
 <meta name="theme-color" content="#f4ede0" id="metaTheme">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="article"><meta property="og:url" content="${canonical}">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}">
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 <script>${THEME_BOOTSTRAP}</script>`
   return `<!doctype html><html lang="zh-CN"><head>${meta}</head><body>

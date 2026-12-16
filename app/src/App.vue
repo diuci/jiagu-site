@@ -20,6 +20,7 @@ const tab = ref<'daily' | 'practice' | 'about'>('daily')
     </nav>
 
     <main class="main dc-page-in">
+      <h1 class="sr-only">画甲骨 · 每日题</h1>
       <GameView v-if="tab !== 'about'" :key="tab" :mode="tab" @next="tab = tab" />
       <AboutView v-else />
     </main>
@@ -27,3 +28,7 @@ const tab = ref<'daily' | 'practice' | 'about'>('daily')
   <SiteFooter />
   <MobileTabBar current-site="jiagu" />
 </template>
+
+<style scoped>
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
