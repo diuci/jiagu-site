@@ -1,43 +1,27 @@
-:root{--paper:#f4ede0;--ink:#241f1a;--cinnabar:#c8442e;--line:#d8cbb4;--muted:#6f6355;--card:#fbf6ec}
-@media (prefers-color-scheme:dark){:root{--paper:#1c1915;--ink:#efe7d8;--cinnabar:#e2674f;--line:#3b332a;--muted:#b6a892;--card:#24201a}}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Serif SC","Songti SC","STSong",serif;line-height:1.8}
+/* 画甲骨 · 字源故事静态页专属样式。八站外壳、字体、页脚、底栏与暗色令牌由 /stories/core/*.css 提供，这里只留故事页自己的布局。 */
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);line-height:1.8}
 a{color:var(--cinnabar);text-underline-offset:3px}
-.jiagu-site-head{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 92%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
-.dc-nav-in{max-width:1080px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.dc-brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
-.dc-seal{background:var(--cinnabar);color:#fff;padding:2px 7px;border-radius:4px;font-weight:700}
-.dc-brand-t{font-weight:700;margin-right:6px}.dc-brand-s{font-size:12px;color:var(--muted)}
-.dc-nav-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
-.dc-nav-links a{color:var(--ink);text-decoration:none}.dc-nav-links a:hover{color:var(--cinnabar)}
-.dc-nav-group{position:relative}.dc-nav-gbtn{font:inherit;background:none;border:0;color:var(--ink);cursor:pointer;padding:0}
-.dc-caret{width:12px;height:12px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2}
-.dc-nav-panel{position:absolute;top:26px;left:0;min-width:280px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:4px;box-shadow:0 8px 24px rgba(0,0,0,.12);z-index:40}
-.dc-nav-panel[hidden]{display:none}.dc-nav-panel a{display:block;padding:6px 8px;border-radius:6px}.dc-nav-panel a:hover{background:var(--paper)}
-.dc-nav-hub{grid-column:1/-1;display:flex;justify-content:space-between!important;font-weight:700}
 .story-page{max-width:920px;margin:0 auto;padding:28px 18px 60px}
 .crumbs{display:flex;gap:8px;font-size:13px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--muted)}
 .eyebrow{color:var(--cinnabar);font-size:13px;letter-spacing:.08em;margin:0 0 6px}
-.story-hero h1,.story-head h1{font-size:clamp(28px,5vw,42px);margin:0 0 10px;line-height:1.25}
-.lead,.story-lead{font-size:17px;color:var(--muted)}
-.story-list h2{font-size:20px;margin:28px 0 14px}
+.story-hero h1,.story-head h1{margin:0 0 10px;line-height:1.25}
+.lead,.story-lead{color:var(--muted)}
+.story-list h2{margin:28px 0 14px}
 .story-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-.story-card{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
+.story-card{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:20px;background:var(--card);text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
 .story-card:hover{transform:translateY(-2px);border-color:var(--cinnabar)}
-.sc-char{flex:none;width:48px;height:48px;display:grid;place-items:center;font-size:28px;border-radius:8px;background:var(--paper);border:1px solid var(--line)}
+.sc-char{flex:none;width:48px;height:48px;display:grid;place-items:center;font-size:28px;border-radius:12px;background:var(--paper);border:1px solid var(--line)}
 .sc-body{display:flex;flex-direction:column;line-height:1.45}.sc-body small{color:var(--muted);font-size:12px}.sc-body span{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
 .story-more{margin-top:26px;color:var(--muted)}
 .story-head{display:flex;gap:22px;align-items:center;margin-bottom:20px}
-.story-glyph{flex:none;width:170px;height:170px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.story-glyph{flex:none;width:170px;height:170px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px}
 .story-glyph img{max-width:150px;max-height:150px;image-rendering:auto}
 .py{font-size:14px;color:var(--muted);margin:0 0 8px}
-.story-article section{margin:22px 0}.story-article h2{font-size:20px;margin:0 0 8px;border-left:4px solid var(--cinnabar);padding-left:10px}
+.story-article section{margin:22px 0}.story-article h2{margin:0 0 8px;border-left:4px solid var(--cinnabar);padding-left:10px}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .pill{display:inline-block;margin:4px 8px 0 0;padding:2px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px}
 .poem-quote{margin:0;padding:12px 16px;border-left:4px solid var(--line);background:var(--card);border-radius:0 8px 8px 0}
 .story-pager{display:flex;justify-content:space-between;gap:12px;margin:28px 0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;flex-wrap:wrap}
 .story-cross ul{padding-left:20px}.story-license{font-size:12px;color:var(--muted);margin-top:24px}
-.dc-foot{max-width:920px;margin:0 auto;padding:20px 18px 80px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
-.dc-foot a{color:var(--muted)}
-.dc-tabbar{display:none}
-@media(max-width:720px){.story-head{flex-direction:column;align-items:flex-start}.two-col{grid-template-columns:1fr}.story-glyph{width:130px;height:130px}.dc-nav-links{display:none}.dc-tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);z-index:50;justify-content:space-around;padding:6px 0}.dc-tab{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--muted);text-decoration:none;gap:1px}.dc-tab .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}.story-page{padding-bottom:90px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:720px){.story-head{flex-direction:column;align-items:flex-start}.two-col{grid-template-columns:1fr}.story-glyph{width:130px;height:130px}.story-page{padding-bottom:90px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
