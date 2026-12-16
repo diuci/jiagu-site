@@ -23,7 +23,13 @@ const jsonLd = [
 const meta = `${META_START}\n<meta name="theme-color" content="#f4ede0" id="metaTheme">\n${renderMeta({ title: seo.title, description: seo.description, canonical: seo.canonical, image: seo.image || '', type: 'website', jsonLd })}\n<script>${THEME_BOOTSTRAP}</script>\n${META_END}`
 const body = `${BODY_START}\n${renderHeader({ currentSite: cfg.currentSite })}\n${seo.bodyHtml}\n${renderFooter()}\n${renderTabBar({ currentSite: cfg.currentSite })}\n${BODY_END}`.replace(/[ \t]+$/gm, '')
 const robots = renderRobots({ origin })
-const sitemap = renderSitemap(seo.urls.map(loc => ({ loc: new URL(loc).href })))
+const extraUrls = []
+if (fs.existsSync(path.join(ROOT, 'app/src/data/stories.json'))) {
+  const st = JSON.parse(fs.readFileSync(path.join(ROOT, 'app/src/data/stories.json'), 'utf8'))
+  extraUrls.push(new URL('/stories/', seo.canonical).href)
+  for (const s of st.items || []) extraUrls.push(new URL('/stories/' + s.charId + '/', seo.canonical).href)
+}
+const sitemap = renderSitemap([...seo.urls, ...extraUrls].map(loc => ({ loc: new URL(loc).href })))
 function replaceBlock(html, start, end, value) {
   const a = html.indexOf(start)
   const b = html.indexOf(end, a + start.length)
@@ -76,6 +82,16 @@ function check() {
       for (const needle of ['rel="canonical" href="https://zimi.diuci.com/book/"', 'application/ld+json', '<h1', 'dc-tabbar']) if (!html.includes(needle)) problems.push('VitePress 首页缺少 ' + needle)
     }
     if (!fs.existsSync(path.join(dist, 'book/sitemap.xml'))) problems.push('缺少 VitePress book/sitemap.xml')
+  }
+  const storiesIdx = path.join(dist, 'stories/index.html')
+  if (fs.existsSync(path.join(ROOT, 'app/src/data/stories.json'))) {
+    const st = JSON.parse(fs.readFileSync(path.join(ROOT, 'app/src/data/stories.json'), 'utf8'))
+    if (!fs.existsSync(storiesIdx)) problems.push('缺少 /stories/ 列表页')
+    let miss = 0
+    for (const s of st.items || []) if (!fs.existsSync(path.join(dist, 'stories', s.charId, 'index.html'))) miss++
+    if (miss) problems.push('缺少 ' + miss + ' 个字源故事详情页')
+    const sm = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8')
+    if (!sm.includes('https://jiagu.diuci.com/stories/') || !sm.includes('https://jiagu.diuci.com/stories/ri/')) problems.push('sitemap 未收录字源故事')
   }
   if (problems.length) throw new Error(problems.join('\n'))
   console.log('[ok] check-seo：完整静态首页、meta/JSON-LD、robots、sitemap 均通过')

@@ -23,8 +23,10 @@
     "check:ui": "node tools/check-ui.mjs",
     "check:core": "node tools/check-core.mjs",
     "smoke": "node tools/smoke.mjs",
-    "selftest": "node tools/sync-corpus.mjs --selftest && node tools/check-puzzle.mjs --selftest && node tools/check-draw.mjs --selftest && node tools/check-legal.mjs --selftest && node tools/check-build.mjs --selftest && node tools/check-ui.mjs --selftest && node tools/smoke.mjs --selftest && node tools/check-core.mjs --selftest",
-    "verify": "npm run check:core && npm run selftest && npm run typecheck && npm run build && npm run check:puzzle && npm run check:corpus && npm run check:draw && npm run check:legal && npm run check:build && npm run check:ui && npm run check:core && npm run check:seo"
+    "selftest": "node tools/sync-corpus.mjs --selftest && node tools/sync-stories.mjs --selftest && node tools/check-puzzle.mjs --selftest && node tools/check-draw.mjs --selftest && node tools/check-legal.mjs --selftest && node tools/check-build.mjs --selftest && node tools/check-ui.mjs --selftest && node tools/smoke.mjs --selftest && node tools/check-core.mjs --selftest",
+    "verify": "npm run check:core && npm run selftest && npm run typecheck && npm run build && npm run check:puzzle && npm run check:corpus && npm run check:stories && npm run check:draw && npm run check:legal && npm run check:build && npm run check:ui && npm run check:core && npm run check:seo",
+    "sync:stories": "node tools/sync-stories.mjs",
+    "check:stories": "node tools/sync-stories.mjs --check"
   },
   "dependencies": {
     "vue": "^3.5.13"

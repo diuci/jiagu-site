@@ -47,6 +47,7 @@ jobs:
         # 这里只校验已提交快照的内部自洽（check:puzzle）。
         run: |
           npm run check:puzzle
+          npm run check:stories
           npm run check:legal
           npm run check:build
           npm run check:ui

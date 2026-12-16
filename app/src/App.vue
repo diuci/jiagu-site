@@ -16,6 +16,7 @@ const tab = ref<'daily' | 'practice' | 'about'>('daily')
       <button :class="{ on: tab === 'daily' }" @click="tab = 'daily'">每日题</button>
       <button :class="{ on: tab === 'practice' }" @click="tab = 'practice'">自由练习</button>
       <button :class="{ on: tab === 'about' }" @click="tab = 'about'">关于</button>
+      <a class="tab-link" href="/stories/">字源故事</a>
     </nav>
 
     <main class="main dc-page-in">
