@@ -18,7 +18,9 @@ const ORIGIN = 'https://jiagu.diuci.com'
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const load = () => JSON.parse(readFileSync(SRC, 'utf8'))
 
-const NAV_SCRIPT = `document.querySelectorAll('.dc-nav-gbtn').forEach(function(b){b.addEventListener('click',function(){var p=document.getElementById(b.getAttribute('aria-controls'));var open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!open));if(p)p.hidden=open;});});`
+// 字源故事为纯静态独立页，不经过 VitePress/站点 runtime，必须复用同一套核心交互：
+// 桌面下拉互斥 + Esc/点外关闭、移动菜单、明暗主题切换与记忆（mountChrome）。
+const CHROME_SCRIPT = `<script type="module">import { mountChrome } from '/stories/core/navigation.mjs';mountChrome();</script>`
 
 function shell({ title, desc, canonical, body, jsonLd }) {
   const meta = `<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -38,7 +40,7 @@ function shell({ title, desc, canonical, body, jsonLd }) {
 <main class="story-page dc-page-in">${body}</main>
 ${renderFooter()}
 ${renderTabBar({ currentSite: 'jiagu' })}
-<script>${NAV_SCRIPT}</script></body></html>\n`
+${CHROME_SCRIPT}</body></html>\n`
 }
 
 function indexPage(items) {
@@ -105,10 +107,10 @@ function build() {
   const raw = readFileSync(SRC)
   const sha256 = createHash('sha256').update(raw).digest('hex')
   mkdirSync(OUT_DIR, { recursive: true })
-  // 静态故事页直接复用 diuci-core 的三份样式，保证导航/字体/页脚/底栏与八站一致。
+  // 静态故事页直接复用 diuci-core 的样式与交互 runtime，保证导航/主题/菜单/页脚/底栏与八站一致。
   mkdirSync(join(OUT_DIR, 'core'), { recursive: true })
-  for (const name of ['tokens.css', 'chrome.css', 'ui.css']) {
-    copyFileSync(join(ROOT, 'vendor/diuci-core/styles', name), join(OUT_DIR, 'core', name))
+  for (const [rel, name] of [['styles/tokens.css', 'tokens.css'], ['styles/chrome.css', 'chrome.css'], ['styles/ui.css', 'ui.css'], ['runtime/navigation.mjs', 'navigation.mjs'], ['runtime/theme.mjs', 'theme.mjs']]) {
+    copyFileSync(join(ROOT, 'vendor/diuci-core', rel), join(OUT_DIR, 'core', name))
   }
   for (const ent of [OUT_DIR]) {
     for (const name of ['index.html', ...items.map((s) => s.charId)]) {
@@ -146,12 +148,12 @@ function check() {
   if (!existsSync(idx)) problems.push('缺 /stories/index.html')
   else {
     const html = readFileSync(idx, 'utf8')
-    for (const [needle, label] of [[`${items.length} 篇`, '总数'], ['class="story-card"', '卡片'], ['dc-tabbar', '底部导航'], ['字源故事', '标题'], ['/stories/core/tokens.css', '核心样式 tokens'], ['/stories/core/chrome.css', '核心样式 chrome'], ['/stories/core/ui.css', '核心样式 ui']]) if (!html.includes(needle)) problems.push('列表页缺少 ' + label)
+    for (const [needle, label] of [[`${items.length} 篇`, '总数'], ['class="story-card"', '卡片'], ['dc-tabbar', '底部导航'], ['字源故事', '标题'], ['/stories/core/tokens.css', '核心样式 tokens'], ['/stories/core/chrome.css', '核心样式 chrome'], ['/stories/core/ui.css', '核心样式 ui'], ['/stories/core/navigation.mjs', '核心交互 navigation'], ["mountChrome()", '核心交互挂载']]) if (!html.includes(needle)) problems.push('列表页缺少 ' + label)
     const cards = (html.match(/class="story-card"/g) || []).length
     if (cards !== items.length) problems.push(`列表卡片 ${cards} 张（应为 ${items.length}）`)
   }
-  for (const name of ['tokens.css', 'chrome.css', 'ui.css']) {
-    const src = join(ROOT, 'vendor/diuci-core/styles', name)
+  for (const [rel, name] of [['styles/tokens.css', 'tokens.css'], ['styles/chrome.css', 'chrome.css'], ['styles/ui.css', 'ui.css'], ['runtime/navigation.mjs', 'navigation.mjs'], ['runtime/theme.mjs', 'theme.mjs']]) {
+    const src = join(ROOT, 'vendor/diuci-core', rel)
     const dst = join(OUT_DIR, 'core', name)
     if (!existsSync(dst)) problems.push('缺 /stories/core/' + name)
     else if (existsSync(src) && readFileSync(src, 'utf8') !== readFileSync(dst, 'utf8')) problems.push('/stories/core/' + name + ' 与 diuci-core 不一致，请重跑 sync-stories')
@@ -161,7 +163,7 @@ function check() {
     const fp = join(OUT_DIR, s.charId, 'index.html')
     if (!existsSync(fp)) { missing++; continue }
     const html = readFileSync(fp, 'utf8')
-    if (!html.includes(`rel="canonical" href="${ORIGIN}/stories/${s.charId}/"`) || !html.includes('<h1>') || !html.includes(s.story) || !html.includes('application/ld+json')) bad++
+    if (!html.includes(`rel="canonical" href="${ORIGIN}/stories/${s.charId}/"`) || !html.includes('<h1>') || !html.includes(s.story) || !html.includes('application/ld+json') || !html.includes('/stories/core/navigation.mjs') || !html.includes('mountChrome()')) bad++
   }
   if (missing) problems.push(missing + ' 个故事详情页缺失')
   if (bad) problems.push(bad + ' 个故事详情页 meta/正文不合格')
@@ -175,7 +177,7 @@ function selftest() {
   const items = [{ id: 's1', char: '日', charId: 'ri', title: '日的故事', pinyin: 'rì', type: '自然现象', glyph: '自然现象/ri.png', oracle: '圆圈加一点', evolution: '变方', origin: '太阳', extension: '日子', idioms: ['日新月异'], poem: '白日依山尽', story: '先民画太阳', license: 'cc-by-4.0', source: '自产' }]
   const html = detailPage(items[0], 0, items)
   const miss = []
-  for (const n of ['rel="canonical" href="https://jiagu.diuci.com/stories/ri/"', '<h1>日的故事</h1>', '先民画太阳', 'dc-tabbar', 'https://k12.diuci.com/zibian/', '/stories/core/chrome.css']) if (!html.includes(n)) miss.push(n)
+  for (const n of ['rel="canonical" href="https://jiagu.diuci.com/stories/ri/"', '<h1>日的故事</h1>', '先民画太阳', 'dc-tabbar', 'https://k12.diuci.com/zibian/', '/stories/core/chrome.css', '/stories/core/navigation.mjs', 'mountChrome()']) if (!html.includes(n)) miss.push(n)
   if (miss.length) { console.error('[!!] selftest 详情页缺少：' + miss.join('、')); return 1 }
   console.log('[ok] sync-stories --selftest 通过')
   return 0
