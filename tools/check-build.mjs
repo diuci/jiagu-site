@@ -27,7 +27,7 @@ const TITLE = '画甲骨 · 看今字画甲骨，猜古文字 | 丢词夺理'
 const LIGHT = {
   '--paper': '#f4ede0',
   '--ink': '#241f1a',
-  '--cinnabar': '#c8442e',
+  '--cinnabar': '#b23a25',
   '--line': '#d8cbb4',
 }
 

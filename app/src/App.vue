@@ -19,7 +19,7 @@ const tab = ref<'daily' | 'practice' | 'about'>('daily')
       <a class="tab-link" href="/stories/">字源故事</a>
     </nav>
 
-    <main class="main dc-page-in">
+    <main class="main dc-page-in" id="main-content" tabindex="-1">
       <h1 class="sr-only">画甲骨 · 每日题</h1>
       <GameView v-if="tab !== 'about'" :key="tab" :mode="tab" @next="tab = tab" />
       <AboutView v-else />

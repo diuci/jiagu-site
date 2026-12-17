@@ -4,8 +4,7 @@ import { createHash } from 'node:crypto'
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { renderFooter, renderHeader, renderTabBar } from '../vendor/diuci-core/render/static.mjs'
-import { THEME_BOOTSTRAP } from '../vendor/diuci-core/runtime/theme.mjs'
+import { renderStandalonePage } from '../vendor/diuci-core/render/static.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(HERE, '..')
@@ -18,29 +17,24 @@ const ORIGIN = 'https://jiagu.diuci.com'
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const load = () => JSON.parse(readFileSync(SRC, 'utf8'))
 
-// 字源故事为纯静态独立页，不经过 VitePress/站点 runtime，必须复用同一套核心交互：
-// 桌面下拉互斥 + Esc/点外关闭、移动菜单、明暗主题切换与记忆（mountChrome）。
-const CHROME_SCRIPT = `<script type="module">import { mountChrome } from '/stories/core/navigation.mjs';mountChrome();</script>`
+// 字源故事为纯静态独立页，统一走 diuci-core 的 renderStandalonePage，
+// 不再由站点脚本手拼 <head>/主题脚本/顶栏/页脚，避免与核心版本漂移。
+const CHROME_SCRIPT = `<script type="module">import { mountChrome } from '/stories/core/navigation.mjs';import { bindLearning } from '/stories/core/progress.mjs';mountChrome();bindLearning(document,'jiagu');</script>`
 
 function shell({ title, desc, canonical, body, jsonLd }) {
-  const meta = `<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${canonical}"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/stories/core/tokens.css">
-<link rel="stylesheet" href="/stories/core/chrome.css">
-<link rel="stylesheet" href="/stories/core/ui.css">
-<link rel="stylesheet" href="/stories/stories.css">
-<meta name="theme-color" content="#f4ede0" id="metaTheme">
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="article"><meta property="og:url" content="${canonical}">
-<meta name="twitter:card" content="summary"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}">
-<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
-<script>${THEME_BOOTSTRAP}</script>`
-  return `<!doctype html><html lang="zh-CN"><head>${meta}</head><body>
-<header class="jiagu-site-head">${renderHeader({ currentSite: 'jiagu' })}</header>
-<main class="story-page dc-page-in">${body}</main>
-${renderFooter()}
-${renderTabBar({ currentSite: 'jiagu' })}
-${CHROME_SCRIPT}</body></html>\n`
+  return renderStandalonePage({
+    title,
+    description: desc,
+    canonical,
+    type: 'article',
+    jsonLd,
+    currentSite: 'jiagu',
+    headerClass: 'jiagu-site-head',
+    mainClass: 'story-page dc-page-in',
+    mainHtml: body,
+    stylesheets: ['/stories/core/tokens.css', '/stories/core/chrome.css', '/stories/core/ui.css', '/stories/stories.css'],
+    scripts: [CHROME_SCRIPT]
+  })
 }
 
 function indexPage(items) {
@@ -50,12 +44,12 @@ function indexPage(items) {
 </a>`).join('\n')
   const body = `<section class="story-hero"><nav class="crumbs" aria-label="面包屑"><a href="/">画甲骨</a><span>/</span><span>字源故事</span></nav>
 <p class="eyebrow">懂汉字 · 甲骨构形 · 字形演变 · 本义引申</p>
-<h1>字源故事</h1><p class="lead">100 个字，从甲骨文的一笔一画讲起：它原来画的是什么，后来怎么变成今天的写法，又怎样走进成语和诗句。</p></section>
+<h1>字源故事</h1><p class="lead">${items.length} 个字，从甲骨文的一笔一画讲起：它原来画的是什么，后来怎么变成今天的写法，又怎样走进成语和诗句。</p></section>
 <section class="story-list"><h2>全部 ${items.length} 篇</h2><div class="story-grid">${cards}</div></section>
 <p class="story-more">想动手写一写？去 <a href="https://handle.diuci.com/">汉兜</a> 猜字，去 <a href="https://zimi.diuci.com/book/lamp/">猜灯谜·灯谜</a> 看灯谜，或回 <a href="/">画甲骨</a> 画一个字。</p>`
   return shell({
-    title: '字源故事 · 100 个汉字从甲骨文讲起 | 画甲骨 · 丢词夺理',
-    desc: '100 篇字源故事：每字讲清甲骨构形、形体演变、本义、引申义、成语与诗句，并配甲骨字形图。',
+    title: `字源故事 · ${items.length} 个汉字从甲骨文讲起 | 画甲骨 · 丢词夺理`,
+    desc: `${items.length} 篇字源故事：每字讲清甲骨构形、形体演变、本义、引申义、成语与诗句，并配甲骨字形图。`,
     canonical: `${ORIGIN}/stories/`,
     body,
     jsonLd: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: '字源故事', url: `${ORIGIN}/stories/`, inLanguage: 'zh-CN', isPartOf: { '@type': 'WebSite', name: '丢词夺理', url: 'https://diuci.com/' } },
@@ -71,7 +65,7 @@ function detailPage(s, idx, items) {
 <nav class="crumbs" aria-label="面包屑"><a href="/">画甲骨</a><span>/</span><a href="/stories/">字源故事</a><span>/</span><span>${esc(s.title)}</span></nav>
 <header class="story-head">
   <div class="story-glyph"><img src="${glyphUrl}" alt="「${esc(s.char)}」的甲骨文字形" width="160" height="160" loading="eager"></div>
-  <div><p class="eyebrow">${esc(s.type)} · 字源故事</p><h1>${esc(s.title)}</h1><p class="py">拼音：${esc(s.pinyin)} · 今字：${esc(s.char)}</p><p class="story-lead">${esc(s.story)}</p></div>
+  <div><p class="eyebrow">${esc(s.type)} · 字源故事</p><h1>${esc(s.title)}</h1><p class="py">拼音：${esc(s.pinyin)} · 今字：${esc(s.char)}</p><p class="story-lead">${esc(s.story)}</p><div class="dc-toolbar"><button class="dc-button dc-fav-btn" type="button" data-dc-fav="${esc(JSON.stringify({ type: 'story', id: s.charId, title: s.title, url: `/stories/${s.charId}/`, sub: '字源故事' }))}" data-dc-fav-text aria-pressed="false">收藏</button><button class="dc-button dc-fav-btn" type="button" data-dc-review="${esc(JSON.stringify({ type: 'story', id: s.charId, title: s.title, url: `/stories/${s.charId}/`, sub: '字源故事' }))}" data-dc-review-text aria-pressed="false">要复习</button><span class="dc-sr-only" data-dc-learning="${esc(JSON.stringify({ type: 'story', id: s.charId, title: s.title, url: `/stories/${s.charId}/`, sub: '字源故事' }))}"></span><span class="dc-badge">字源故事</span></div></div>
 </header>
 <section><h2>甲骨构形</h2><p>${esc(s.oracle)}。</p></section>
 <section><h2>字形演变</h2><p>${esc(s.evolution)}</p></section>
@@ -85,7 +79,7 @@ function detailPage(s, idx, items) {
 </nav>
 <section class="story-cross"><h2>接着玩</h2><ul>
   <li><a href="https://k12.diuci.com/zibian/">字词辨析</a>：分清形近字、多音字和易错字</li>
-  <li><a href="https://zimi.diuci.com/">猜字谜</a>：300 字谜与 50 条灯谜</li>
+  <li><a href="https://zimi.diuci.com/">猜字谜</a>：字谜与灯谜，边猜边认字</li>
   <li><a href="https://handle.diuci.com/">汉兜</a>：用字形部件猜出今天这个字</li>
   <li><a href="/">画甲骨</a>：亲手画一画「${esc(s.char)}」的甲骨形</li>
 </ul></section>
@@ -109,7 +103,7 @@ function build() {
   mkdirSync(OUT_DIR, { recursive: true })
   // 静态故事页直接复用 diuci-core 的样式与交互 runtime，保证导航/主题/菜单/页脚/底栏与八站一致。
   mkdirSync(join(OUT_DIR, 'core'), { recursive: true })
-  for (const [rel, name] of [['styles/tokens.css', 'tokens.css'], ['styles/chrome.css', 'chrome.css'], ['styles/ui.css', 'ui.css'], ['runtime/navigation.mjs', 'navigation.mjs'], ['runtime/theme.mjs', 'theme.mjs']]) {
+  for (const [rel, name] of [['styles/tokens.css', 'tokens.css'], ['styles/chrome.css', 'chrome.css'], ['styles/ui.css', 'ui.css'], ['runtime/navigation.mjs', 'navigation.mjs'], ['runtime/theme.mjs', 'theme.mjs'], ['runtime/progress.mjs', 'progress.mjs']]) {
     copyFileSync(join(ROOT, 'vendor/diuci-core', rel), join(OUT_DIR, 'core', name))
   }
   for (const ent of [OUT_DIR]) {
@@ -152,7 +146,7 @@ function check() {
     const cards = (html.match(/class="story-card"/g) || []).length
     if (cards !== items.length) problems.push(`列表卡片 ${cards} 张（应为 ${items.length}）`)
   }
-  for (const [rel, name] of [['styles/tokens.css', 'tokens.css'], ['styles/chrome.css', 'chrome.css'], ['styles/ui.css', 'ui.css'], ['runtime/navigation.mjs', 'navigation.mjs'], ['runtime/theme.mjs', 'theme.mjs']]) {
+  for (const [rel, name] of [['styles/tokens.css', 'tokens.css'], ['styles/chrome.css', 'chrome.css'], ['styles/ui.css', 'ui.css'], ['runtime/navigation.mjs', 'navigation.mjs'], ['runtime/theme.mjs', 'theme.mjs'], ['runtime/progress.mjs', 'progress.mjs']]) {
     const src = join(ROOT, 'vendor/diuci-core', rel)
     const dst = join(OUT_DIR, 'core', name)
     if (!existsSync(dst)) problems.push('缺 /stories/core/' + name)
