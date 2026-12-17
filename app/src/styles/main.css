@@ -26,7 +26,14 @@ body {
 .app > * { max-width: 760px; margin-inline: auto; }
 .hdr h1 { margin: 0; font-size: var(--dc-fs-h1); letter-spacing: .02em; font-family: var(--dc-font-heading); }
 .hdr .sub { margin: 4px 0 0; color: var(--ink-faint); font-size: 14px; }
-.tabs { display: flex; gap: 8px; margin: 14px 0; }
+.tabs { display: flex; gap: 8px; margin: 14px 0 8px; }
+.learn-nav { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0 0 14px; }
+.learn-nav a {
+  font-size: 13px; line-height: 1.4; padding: 5px 11px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface-hi); color: var(--muted);
+  text-decoration: none; transition: border-color .15s, color .15s;
+}
+.learn-nav a:hover, .learn-nav a:focus-visible { border-color: var(--c-primary); color: var(--c-primary); }
 .tabs button {
   flex: 1; padding: 10px 0; border: 1px solid var(--line);
   background: var(--surface-hi); color: var(--ink); border-radius: 8px;

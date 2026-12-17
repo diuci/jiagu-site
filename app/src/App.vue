@@ -16,7 +16,12 @@ const tab = ref<'daily' | 'practice' | 'about'>('daily')
       <button :class="{ on: tab === 'daily' }" @click="tab = 'daily'">每日题</button>
       <button :class="{ on: tab === 'practice' }" @click="tab = 'practice'">自由练习</button>
       <button :class="{ on: tab === 'about' }" @click="tab = 'about'">关于</button>
-      <a class="tab-link" href="/stories/">字源故事</a>
+    </nav>
+    <nav class="learn-nav" aria-label="字源学习频道">
+      <a href="/stories/">字源故事</a>
+      <a href="/families/">六书字族</a>
+      <a href="/zitie/">描红字帖</a>
+      <a href="/quiz/">字源小测</a>
     </nav>
 
     <main class="main dc-page-in" id="main-content" tabindex="-1">

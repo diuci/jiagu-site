@@ -29,6 +29,7 @@ if (fs.existsSync(path.join(ROOT, 'app/src/data/stories.json'))) {
   extraUrls.push(new URL('/stories/', seo.canonical).href)
   for (const s of st.items || []) extraUrls.push(new URL('/stories/' + s.charId + '/', seo.canonical).href)
 }
+for (const rel of ['/families/', '/zitie/', '/quiz/']) extraUrls.push(new URL(rel, seo.canonical).href)
 const sitemap = renderSitemap([...seo.urls, ...extraUrls].map(loc => ({ loc: new URL(loc).href })))
 function replaceBlock(html, start, end, value) {
   const a = html.indexOf(start)
@@ -92,6 +93,12 @@ function check() {
     if (miss) problems.push('缺少 ' + miss + ' 个字源故事详情页')
     const sm = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8')
     if (!sm.includes('https://jiagu.diuci.com/stories/') || !sm.includes('https://jiagu.diuci.com/stories/ri/')) problems.push('sitemap 未收录字源故事')
+  }
+  for (const rel of ['families', 'zitie', 'quiz']) {
+    const p = path.join(dist, rel, 'index.html')
+    if (!fs.existsSync(p)) { problems.push('缺少专题页 /' + rel + '/'); continue }
+    const html = fs.readFileSync(p, 'utf8')
+    for (const needle of ['rel="canonical" href="https://jiagu.diuci.com/' + rel + '/"', 'application/ld+json', '<h1', 'dc-tabbar', 'mountChrome']) if (!html.includes(needle)) problems.push('/' + rel + '/ 缺少 ' + needle)
   }
   if (problems.length) throw new Error(problems.join('\n'))
   console.log('[ok] check-seo：完整静态首页、meta/JSON-LD、robots、sitemap 均通过')

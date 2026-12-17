@@ -1,0 +1,79 @@
+/* 画甲骨专题：六书字族 / 描红字帖 / 字源小测。令牌全部复用 /stories/core/tokens.css，不新增字体与外部请求。 */
+.extras-page{max-width:1080px}
+.dim{color:var(--muted);font-size:14px}
+.dc-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+.fam-index{margin:24px 0 8px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.fam-index h2{margin:0 0 10px;font-size:16px}
+.fam-index ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px 10px;font-size:14px}
+.fam-index a{text-decoration:none}
+.fam-list{display:grid;gap:16px;margin-top:16px}
+.fam-card{padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--card);scroll-margin-top:18px}
+.fam-card header{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.fam-card h2{margin:0;font-size:20px;line-height:1.3}
+.fam-no{font-variant-numeric:tabular-nums;color:var(--cinnabar);font-weight:700;font-size:13px;letter-spacing:.06em}
+.fam-card>p{margin:8px 0 12px;color:var(--muted);font-size:14px}
+.fam-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:10px}
+.fam-char{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
+.fam-char:hover{border-color:var(--cinnabar);transform:translateY(-2px)}
+.fam-char img{width:64px;height:64px;object-fit:contain}
+.fam-char b{font-size:18px;line-height:1.2}
+.fam-char small{font-size:11px;color:var(--muted)}
+
+/* ---------- 描红字帖 ---------- */
+.zt-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0 6px}
+.zt-controls input{width:72px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:inherit;text-align:center}
+.zt-stack{margin-top:10px}
+.zt-sheet{display:none;background:#fff;color:#1b1b1b;border:1px solid var(--line);border-radius:8px;padding:26px 28px;margin:0 auto;max-width:900px;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.zt-sheet.active{display:block}
+.zt-head{display:flex;justify-content:space-between;gap:12px;font-size:13px;border-bottom:2px solid #1b1b1b;padding-bottom:8px}
+.zt-title{font-size:20px;margin:14px 0 16px;text-align:center;letter-spacing:.08em}
+.zt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.zt-cell{display:grid;grid-template-columns:1fr 1fr 64px;gap:8px;align-items:center;border:1px dashed #aaa;border-radius:6px;padding:10px}
+.zt-model{display:grid;place-items:center;min-height:110px;border:1px solid #ddd;background:#fafafa}
+.zt-model img{width:100px;height:100px;object-fit:contain}
+.zt-write{display:grid;grid-template-columns:1fr 1fr;gap:0;width:112px;height:112px;border:1px solid #333}
+.zt-write span{border:1px dashed #bbb;background-image:linear-gradient(#e9e9e9 1px,transparent 1px),linear-gradient(90deg,#e9e9e9 1px,transparent 1px);background-size:100% 50%,50% 100%}
+.zt-char{font-size:34px;text-align:center;line-height:1.1}
+.zt-char small{display:block;font-size:10px;color:#666;margin-top:4px;line-height:1.4}
+.zt-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:#555;margin-top:18px;border-top:1px solid #ccc;padding-top:8px}
+@media print{
+  .no-print,.dc-tabbar,.dc-foot,header.site-head{display:none!important}
+  body{background:#fff!important}
+  .story-page{padding:0!important;max-width:none!important}
+  .zt-stack{margin:0}
+  .zt-sheet{display:none!important;box-shadow:none;border:0;padding:10mm;max-width:none;page-break-after:always;break-after:page}
+  .zt-sheet.active{display:block!important}
+  @page{size:A4;margin:10mm}
+}
+
+/* ---------- 字源小测 ---------- */
+.quiz-wrap{margin-top:20px}
+.quiz-hud{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:14px}
+.quiz-hud button{cursor:pointer;font:inherit}
+.quiz-card{margin-top:14px;padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--card);text-align:center}
+.q-kicker{margin:0 0 10px;color:var(--cinnabar);font-size:13px;letter-spacing:.08em}
+.q-media{display:grid;place-items:center;min-height:150px;margin-bottom:14px}
+.q-media img{width:150px;height:150px;object-fit:contain;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:8px}
+.q-char-big{font-size:92px;line-height:1;font-weight:700;padding:12px 0}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.q-opt{display:flex;align-items:center;gap:10px;justify-content:center;min-height:76px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);cursor:pointer;font-size:26px;font-family:inherit;transition:border-color .15s,background .15s}
+.q-opt:hover:not(:disabled){border-color:var(--cinnabar)}
+.q-opt img{width:64px;height:64px;object-fit:contain}
+.q-opt .q-no{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;width:22px;height:22px;display:grid;place-items:center;flex:none}
+.q-opt.ok{border-color:#2e7d32;background:rgba(46,125,50,.08)}
+.q-opt.bad{border-color:var(--cinnabar);background:rgba(180,40,40,.08)}
+.q-opt:disabled{cursor:default}
+.q-fb{min-height:28px;margin:14px 0 4px;font-size:15px}
+.q-link{min-height:22px;margin:0;font-size:14px}
+.q-next{margin:14px auto 0;display:block}
+.q-done p{font-size:16px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+
+@media (max-width:720px){
+  .zt-grid{grid-template-columns:repeat(2,1fr)}
+  .zt-cell{grid-template-columns:1fr 1fr;justify-items:center}
+  .zt-char{grid-column:1 / -1}
+  .zt-sheet{padding:16px}
+  .story-page{max-width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
