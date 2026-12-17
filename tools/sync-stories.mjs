@@ -13,9 +13,26 @@ const SRC = resolve(CONTENT_ROOT, 'data/stories.json')
 const OUT_DATA = resolve(ROOT, 'app/src/data/stories.json')
 const OUT_DIR = resolve(ROOT, 'app/public/stories')
 const ORIGIN = 'https://jiagu.diuci.com'
+const GUSHI_SRC = resolve(ROOT, '../chinese-language-k12/data/gushi.json')
+const GUSHI_ORIGIN = 'https://ciju.diuci.com/gushi/'
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const load = () => JSON.parse(readFileSync(SRC, 'utf8'))
+const loadGushi = () => existsSync(GUSHI_SRC) ? JSON.parse(readFileSync(GUSHI_SRC, 'utf8')) : null
+
+// 字源故事 → 积累馆故事馆的反向入口：同一汉字在成语/历史故事里出现时，给读字源的孩子一条延伸阅读路径。
+function gushiRelated(s, gushi) {
+  const refs = gushi?.indices?.jiaguIndex?.[s.charId] || []
+  if (!refs.length) return ''
+  const bySlug = new Map((gushi.stories || []).map(x => [x.slug, x]))
+  const rows = refs.map(r => {
+    const st = bySlug.get(r.slug)
+    if (!st) return ''
+    return `<li><a href="${GUSHI_ORIGIN}${esc(r.slug)}/"><b>${esc(st.title)}</b><span>${esc(st.hook)}</span><em>${esc(st.kind)} · 约 ${st.readingMinutes} 分钟</em></a></li>`
+  }).filter(Boolean).join('')
+  if (!rows) return ''
+  return `<section class="story-gushi"><h2>与「${esc(s.char)}」有关的故事</h2><p class="story-gushi-lead">这个字出现在下面的成语故事里，点进去读全文、看原文出处和小问答。</p><ul class="story-gushi-list">${rows}</ul><p class="story-gushi-more"><a href="https://ciju.diuci.com/gushi/">故事馆 · 读故事，认成语 ›</a></p></section>`
+}
 
 // 字源故事为纯静态独立页，统一走 diuci-core 的 renderStandalonePage，
 // 不再由站点脚本手拼 <head>/主题脚本/顶栏/页脚，避免与核心版本漂移。
@@ -56,11 +73,12 @@ function indexPage(items) {
   })
 }
 
-function detailPage(s, idx, items) {
+function detailPage(s, idx, items, gushi = null) {
   const prev = idx > 0 ? items[idx - 1] : null
   const next = idx + 1 < items.length ? items[idx + 1] : null
   const glyphUrl = encodeURI(`/glyphs/${s.glyph || s.type + '/' + s.charId + '.png'}`)
   const idioms = (s.idioms || []).map((x) => `<span class="pill">${esc(x)}</span>`).join('')
+  const related = gushiRelated(s, gushi)
   const body = `<article class="story-article">
 <nav class="crumbs" aria-label="面包屑"><a href="/">画甲骨</a><span>/</span><a href="/stories/">字源故事</a><span>/</span><span>${esc(s.title)}</span></nav>
 <header class="story-head">
@@ -77,6 +95,7 @@ function detailPage(s, idx, items) {
   ${prev ? `<a href="/stories/${esc(prev.charId)}/">上一字：${esc(prev.char)}</a>` : '<span></span>'}
   ${next ? `<a href="/stories/${esc(next.charId)}/">下一字：${esc(next.char)}</a>` : ''}
 </nav>
+${related}
 <section class="story-cross"><h2>接着玩</h2><ul>
   <li><a href="https://k12.diuci.com/zibian/">字词辨析</a>：分清形近字、多音字和易错字</li>
   <li><a href="https://zimi.diuci.com/">猜字谜</a>：字谜与灯谜，边猜边认字</li>
@@ -114,7 +133,8 @@ function build() {
   }
   const pages = new Map()
   pages.set('index.html', indexPage(items))
-  items.forEach((s, i) => pages.set(join(s.charId, 'index.html'), detailPage(s, i, items)))
+  const gushi = loadGushi()
+  items.forEach((s, i) => pages.set(join(s.charId, 'index.html'), detailPage(s, i, items, gushi)))
   // 只清理已有故事子目录，保留 stories.css
   if (existsSync(OUT_DIR)) {
     for (const d of ['index.html']) { /* keep */ }
@@ -161,6 +181,18 @@ function check() {
   }
   if (missing) problems.push(missing + ' 个故事详情页缺失')
   if (bad) problems.push(bad + ' 个故事详情页 meta/正文不合格')
+  const gushi = loadGushi()
+  if (gushi) {
+    let gCount = 0, gMiss = 0
+    for (const [charId, refs] of Object.entries(gushi.indices?.jiaguIndex || {})) {
+      for (const r of refs || []) {
+        gCount++
+        const fp = join(OUT_DIR, charId, 'index.html')
+        if (!existsSync(fp) || !readFileSync(fp, 'utf8').includes(`/gushi/${r.slug}/`)) gMiss++
+      }
+    }
+    if (gMiss) problems.push(`${gMiss}/${gCount} 条故事馆联动链接未写进字源故事页`)
+  }
   for (const p of problems) console.error('[!!] ' + p)
   if (problems.length) return 1
   console.log(`[ok] 字源故事快照与静态页一致：${items.length} 篇`)
@@ -169,9 +201,10 @@ function check() {
 
 function selftest() {
   const items = [{ id: 's1', char: '日', charId: 'ri', title: '日的故事', pinyin: 'rì', type: '自然现象', glyph: '自然现象/ri.png', oracle: '圆圈加一点', evolution: '变方', origin: '太阳', extension: '日子', idioms: ['日新月异'], poem: '白日依山尽', story: '先民画太阳', license: 'cc-by-4.0', source: '自产' }]
-  const html = detailPage(items[0], 0, items)
+  const gushi = { indices: { jiaguIndex: { ri: [{ slug: 'kua-fu-zhu-ri', title: '夸父逐日' }] } }, stories: [{ slug: 'kua-fu-zhu-ri', title: '夸父逐日', hook: '一个追太阳的人。', kind: '神话传说', readingMinutes: 3 }] }
+  const html = detailPage(items[0], 0, items, gushi)
   const miss = []
-  for (const n of ['rel="canonical" href="https://jiagu.diuci.com/stories/ri/"', '<h1>日的故事</h1>', '先民画太阳', 'dc-tabbar', 'https://k12.diuci.com/zibian/', '/stories/core/chrome.css', '/stories/core/navigation.mjs', 'mountChrome()']) if (!html.includes(n)) miss.push(n)
+  for (const n of ['rel="canonical" href="https://jiagu.diuci.com/stories/ri/"', '<h1>日的故事</h1>', '先民画太阳', 'dc-tabbar', 'https://k12.diuci.com/zibian/', '/stories/core/chrome.css', '/stories/core/navigation.mjs', 'mountChrome()', 'https://ciju.diuci.com/gushi/kua-fu-zhu-ri/', '与「日」有关的故事']) if (!html.includes(n)) miss.push(n)
   if (miss.length) { console.error('[!!] selftest 详情页缺少：' + miss.join('、')); return 1 }
   console.log('[ok] sync-stories --selftest 通过')
   return 0

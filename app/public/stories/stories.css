@@ -23,5 +23,15 @@ a{color:var(--cinnabar);text-underline-offset:3px}
 .poem-quote{margin:0;padding:12px 16px;border-left:4px solid var(--line);background:var(--card);border-radius:0 8px 8px 0}
 .story-pager{display:flex;justify-content:space-between;gap:12px;margin:28px 0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;flex-wrap:wrap}
 .story-cross ul{padding-left:20px}.story-license{font-size:12px;color:var(--muted);margin-top:24px}
+.story-gushi{margin:24px 0;padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--cinnabar);border-radius:12px;background:var(--card)}
+.story-gushi h2{margin:0 0 4px;border:0;padding:0}
+.story-gushi-lead{margin:0 0 10px;font-size:13.5px;color:var(--muted)}
+.story-gushi-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.story-gushi-list a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);text-decoration:none;color:var(--ink);transition:border-color .15s}
+.story-gushi-list a:hover{border-color:var(--cinnabar)}
+.story-gushi-list b{color:var(--cinnabar);font-size:16px}
+.story-gushi-list span{font-size:13.5px;color:var(--muted);line-height:1.7}
+.story-gushi-list em{font-style:normal;font-size:12px;color:var(--muted)}
+.story-gushi-more{margin:10px 0 0;font-size:13px}
 @media(max-width:720px){.story-head{flex-direction:column;align-items:flex-start}.two-col{grid-template-columns:1fr}.story-glyph{width:130px;height:130px}.story-page{padding-bottom:90px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
