@@ -14,7 +14,7 @@
     "description": "画甲骨：看今字画它的甲骨形，也可以看甲骨形猜字。每日一题、自由练习，在涂画中认识甲骨文。",
     "canonical": "https://jiagu.diuci.com/",
     "schemaType": "Game",
-    "bodyHtml": "<main class=\"dc-page-in seo-shell\"><h1>画甲骨</h1><p>看今字，画它的甲骨形；也可以看甲骨形猜字。每天打开练一个。</p><section><h2>每日题</h2><p>跟随当天字的标准笔顺描红，提交后对照甲骨形与今字。</p></section><section><h2>自由练习</h2><p>按字库筛选，切换画字与猜字，反复练习甲骨文识读。</p></section></main>",
+    "bodyHtml": "<main id=\"main-content\" tabindex=\"-1\" class=\"dc-page-in seo-shell\"><h1>画甲骨</h1><p>看今字，画它的甲骨形；也可以看甲骨形猜字。每天打开练一个。</p><section><h2>每日题</h2><p>跟随当天字的标准笔顺描红，提交后对照甲骨形与今字。</p></section><section><h2>自由练习</h2><p>按字库筛选，切换画字与猜字，反复练习甲骨文识读。</p></section></main>",
     "urls": ["https://jiagu.diuci.com/"]
   }
 }
