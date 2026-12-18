@@ -1,5 +1,5 @@
 /* 丢词夺理 jiagu Service Worker（自动生成） */
-const VERSION = 'dc-jiagu-2026-12-16-8e1e7d43';
+const VERSION = 'dc-jiagu-2026-12-18-b39829b0';
 const CORE = ['/', '/offline.html'];
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(VERSION).then((c) => Promise.allSettled(CORE.map((u) => c.add(new Request(u, { cache: 'reload' }))))).then(() => self.skipWaiting()));

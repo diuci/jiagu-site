@@ -1,0 +1,310 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "画甲骨 · 丢词夺理",
+  "home_page_url": "https://jiagu.diuci.com/",
+  "feed_url": "https://jiagu.diuci.com/feed.json",
+  "description": "261 个甲骨字 · 150 篇字源故事",
+  "language": "zh-CN",
+  "items": [
+    {
+      "id": "jiagu:ri",
+      "url": "https://jiagu.diuci.com/stories/ri/",
+      "title": "日的故事",
+      "content_text": "先民每天看见太阳东升西落，便照着它的样子画一个圆，中间点上光芒，造出「日」。后来它不只指太阳，也指一整天和流逝的光阴。",
+      "date_published": "2026-12-18T03:23:02.456Z",
+      "tags": [
+        "字源故事"
+      ]
+    },
+    {
+      "id": "jiagu:yue",
+      "url": "https://jiagu.diuci.com/stories/yue/",
+      "title": "月的故事",
+      "content_text": "月亮有圆缺，先民便抓取最常见的弯月形来造字。甲骨文的「月」与「夕」字形相近，常靠语境区分；后来加上月份之义，成为计时单位。",
+      "date_published": "2026-12-18T03:23:02.456Z",
+      "tags": [
+        "字源故事"
+      ]
+    },
+    {
+      "id": "jiagu:shan",
+      "url": "https://jiagu.diuci.com/stories/shan/",
+      "title": "山的故事",
+      "content_text": "甲骨文「山」像从远处望见的三座山峰：中间主峰高，两侧山峰低。字形象征群山连绵，后来泛指一切山岭，也引申出稳固、崇高的意思。",
+      "date_published": "2026-12-18T03:23:02.456Z",
+      "tags": [
+        "字源故事"
+      ]
+    },
+    {
+      "id": "jiagu:shui",
+      "url": "https://jiagu.diuci.com/stories/shui/",
+      "title": "水的故事",
+      "content_text": "「水」的甲骨文像一条弯曲的河，两旁小点代表浪花与支流。它描画的是流动的水，所以字形舒展，与方正的山石字形成鲜明对照。",
+      "date_published": "2026-12-18T03:23:02.456Z",
+      "tags": [
+        "字源故事"
+      ]
+    },
+    {
+      "id": "jiagu:huo",
+      "url": "https://jiagu.diuci.com/stories/huo/",
+      "title": "火的故事",
+      "content_text": "甲骨文「火」像火焰向上跳跃，旁边的小点就是飞出的火星。后来作偏旁时缩成「灬」，如「煮、蒸、热」，提醒我们这些字多与火有关。",
+      "date_published": "2026-12-18T03:23:02.456Z",
+      "tags": [
+        "字源故事"
+      ]
+    },
+    {
+      "id": "jiagu:tian",
+      "url": "https://jiagu.diuci.com/stories/tian/",
+      "title": "天的故事",
+      "content_text": "「天」的甲骨文像一个正面站立的人，特别夸大了头部；头在上，于是由「头顶」引申为头顶上的天空，再由天空引申出自然、时节等含义。",
+      "date_published": "2026-12-18T03:23:02.456Z",
+      "tags": [
+        "字源故事"
+      ]
+    },
+    {
+      "id": "jiagu:yun",
+      "url": "https://jiagu.diuci.com/stories/yun/",
+      "title": "云的故事",
+      "content_text": "「云」的甲骨文就是天空里回旋的云气，线条卷曲。后来为了与「说」的「云」区别，加上雨字头写作「雲」；简化字又用回了更古老的无雨字头形体。",
+      "date_published": "2026-12-18T03:23:02.456Z",
+      "tags": [
+        "字源故事"
+      ]
+    },
+    {
+      "id": "jiagu:yu",
+      "url": "https://jiagu.diuci.com/stories/yu/",
+      "title": "雨的故事",
+      "content_text": "甲骨文「雨」上面一横代表天，下面一排排短点就是雨滴。它把从天而降的水直接画了出来，是最直观的象形字之一。",
+      "date_published": "2026-12-18T03:23:02.456Z",
+      "tags": [
+        "字源故事"
+      ]
+    },
+    {
+      "id": "jiagu:xing",
+      "url": "https://jiagu.diuci.com/stories/xing/",
+      "title": "星的故事",
+      "content_text": "「星」的甲骨文常以几个小圈或小点表示夜空中密集的星。后来加上「生」作声旁，形成「星」，字形里还保留着星星点点闪烁的意象。",
+      "date_published": "2026-12-18T03:23:02.456Z",
+      "tags": [
+        "字源故事"
+      ]
+    },
+    {
+      "id": "jiagu:lei",
+      "url": "https://jiagu.diuci.com/stories/lei/",
+      "title": "雷的故事",
+      "content_text": "甲骨文的「雷」有闪电形的曲线，也有鼓形符号，用轰鸣的鼓声比喻雷霆。加雨字头后，更明确表示它是天气现象。",
+      "date_published": "2026-12-18T03:23:02.456Z",
+      "tags": [
+        "字源故事"
+      ]
+    },
+    {
+      "id": "jiagu:tian2",
+      "url": "https://jiagu.diuci.com/stories/tian2/",
+      "title": "田的故事",
+      "content_text": "「田」的甲骨文像从空中俯瞰的耕地，横竖田埂把土地分成方块。它记录了先民由采集走向农耕的生活，也留下「田猎」等古义。",
+      "date_published": "2026-12-18T03:23:02.456Z",
+      "tags": [
+        "字源故事"
+      ]
+    },
+    {
+      "id": "jiagu:chuan",
+      "url": "https://jiagu.diuci.com/stories/chuan/",
+      "title": "川的故事",
+      "content_text": "「川」的甲骨文像三条并行的水流，两岸夹着河道。后来它专指河流，又由河流两岸的平地引申出「平川」的意思。",
+      "date_published": "2026-12-18T03:23:02.456Z",
+      "tags": [
+        "字源故事"
+      ]
+    },
+    {
+      "id": "jiagu:tu2",
+      "url": "https://jiagu.diuci.com/stories/tu2/",
+      "title": "土的故事",
+      "content_text": "先民在土地上耕作、建屋，甲骨文的「土」像地上隆起的土堆。它后来成为五行之一，也用来指称乡土与疆域。",
+      "date_published": "2026-12-18T03:23:02.456Z",
+      "tags": [
+        "字源故事"
+      ]
+    },
+    {
+      "id": "jiagu:guang",
+      "url": "https://jiagu.diuci.com/stories/guang/",
+      "title": "光的故事",
+      "content_text": "甲骨文「光」上半像燃烧的火，下半像跪坐的人，合起来表示火光照人。由光亮又引申出荣耀、时光等抽象意义。",
+      "date_published": "2026-12-18T03:23:02.456Z",
+      "tags": [
+        "字源故事"
+      ]
+    },
+    {
+      "id": "jiagu:qi",
+      "url": "https://jiagu.diuci.com/stories/qi/",
+      "title": "气的故事",
+      "content_text": "「气」的甲骨文用几道横线表示空中流动的气息，没有具体形状。后来它与「氣」合并，承担了气息、精神、天气等丰富含义。",
+      "date_published": "2026-12-18T03:23:02.456Z",
+      "tags": [
+        "字源故事"
+      ]
+    },
+    {
+      "id": "jiagu:ming",
+      "url": "https://jiagu.diuci.com/stories/ming/",
+      "title": "明的故事",
+      "content_text": "「明」把太阳和月亮放在一起，一个白天发光，一个夜晚照人，合起来就是明亮。由此又引申出明白、公开等意思。",
+      "date_published": "2026-12-18T03:23:02.456Z",
+      "tags": [
+        "字源故事"
+      ]
+    },
+    {
+      "id": "jiagu:bai2",
+      "url": "https://jiagu.diuci.com/stories/bai2/",
+      "title": "白的故事",
+      "content_text": "「白」的古文字形有多种解释：一说是米粒之白，一说与日光初现有关。无论哪种，本义都指向洁白明亮，后来引申出明白、清白等义。",
+      "date_published": "2026-12-18T03:23:02.456Z",
+      "tags": [
+        "字源故事"
+      ]
+    },
+    {
+      "id": "jiagu:hei",
+      "url": "https://jiagu.diuci.com/stories/hei/",
+      "title": "黑的故事",
+      "content_text": "「黑」的甲骨文与烟火熏染有关：火在下面烧，烟灰把上方染黑。由颜色又引申出昏暗、秘密等义，如「黑夜」「黑话」。",
+      "date_published": "2026-12-18T03:23:02.456Z",
+      "tags": [
+        "字源故事"
+      ]
+    },
+    {
+      "id": "jiagu:he",
+      "url": "https://jiagu.diuci.com/stories/he/",
+      "title": "禾的故事",
+      "content_text": "甲骨文「禾」像一株成熟的谷子，饱满的穗子压弯了茎秆。它是谷物的总称，也常作偏旁，像「秋、稻、种」都与庄稼有关。",
+      "date_published": "2026-12-18T03:23:02.456Z",
+      "tags": [
+        "字源故事"
+      ]
+    },
+    {
+      "id": "jiagu:mi",
+      "url": "https://jiagu.diuci.com/stories/mi/",
+      "title": "米的故事",
+      "content_text": "「米」的甲骨文像散开的谷粒，中间的横画把米粒分开。米是古人主食，所以许多表示粮食的字都带「米」旁。",
+      "date_published": "2026-12-18T03:23:02.456Z",
+      "tags": [
+        "字源故事"
+      ]
+    },
+    {
+      "id": "jiagu:mu4",
+      "url": "https://jiagu.diuci.com/stories/mu4/",
+      "title": "木的故事",
+      "content_text": "「木」的甲骨文就是一棵完整的树：上有枝，下有根。它既是树，也是木材，后来还成为汉字里最常见的偏旁之一。",
+      "date_published": "2026-12-18T03:23:02.456Z",
+      "tags": [
+        "字源故事"
+      ]
+    },
+    {
+      "id": "jiagu:niao",
+      "url": "https://jiagu.diuci.com/stories/niao/",
+      "title": "鸟的故事",
+      "content_text": "甲骨文「鸟」像一只站立的鸟，嘴、眼、翅、脚都画了出来。它与「乌」字形相近，区别在于「鸟」有眼，「乌」无眼，因为乌鸦通体黑，眼睛不明显。",
+      "date_published": "2026-12-18T03:23:02.456Z",
+      "tags": [
+        "字源故事"
+      ]
+    },
+    {
+      "id": "jiagu:niu",
+      "url": "https://jiagu.diuci.com/stories/niu/",
+      "title": "牛的故事",
+      "content_text": "甲骨文「牛」只画出一个正面的牛头，最醒目的是向上弯的一对角。古人抓住牛角这个特征来代表整头牛，简洁又有辨识度。",
+      "date_published": "2026-12-18T03:23:02.456Z",
+      "tags": [
+        "字源故事"
+      ]
+    },
+    {
+      "id": "jiagu:yang",
+      "url": "https://jiagu.diuci.com/stories/yang/",
+      "title": "羊的故事",
+      "content_text": "甲骨文「羊」画的是正面的羊头，两只角向下弯曲，与牛角向上正好相反。古人很看重羊，认为羊角弯曲、姿态温和，因此常与吉祥、善良联系在一起。",
+      "date_published": "2026-12-18T03:23:02.456Z",
+      "tags": [
+        "字源故事"
+      ]
+    },
+    {
+      "id": "jiagu:yu2",
+      "url": "https://jiagu.diuci.com/stories/yu2/",
+      "title": "鱼的故事",
+      "content_text": "甲骨文「鱼」像一条头朝上游动的鱼，身上刻着鳞纹。后来字形逐渐线条化，简化字只保留了鱼头、鱼身和鱼尾的轮廓。",
+      "date_published": "2026-12-18T03:23:02.456Z",
+      "tags": [
+        "字源故事"
+      ]
+    },
+    {
+      "id": "jiagu:ma",
+      "url": "https://jiagu.diuci.com/stories/ma/",
+      "title": "马的故事",
+      "content_text": "甲骨文「马」画出一匹侧立的马，长脸、鬃毛、大眼和长尾都很醒目。马在商代已是重要的交通与作战牲畜，所以字形虽繁，书写却十分常见。",
+      "date_published": "2026-12-18T03:23:02.456Z",
+      "tags": [
+        "字源故事"
+      ]
+    },
+    {
+      "id": "jiagu:quan",
+      "url": "https://jiagu.diuci.com/stories/quan/",
+      "title": "犬的故事",
+      "content_text": "甲骨文「犬」像一只侧立的狗，双耳竖立，尾巴卷起。它作偏旁时常写成「犭」，像「猫、狮、狼」都与兽类有关。",
+      "date_published": "2026-12-18T03:23:02.456Z",
+      "tags": [
+        "字源故事"
+      ]
+    },
+    {
+      "id": "jiagu:zhu",
+      "url": "https://jiagu.diuci.com/stories/zhu/",
+      "title": "竹的故事",
+      "content_text": "甲骨文「竹」像两竿竹子，竹节和下垂的竹叶都清晰可见。竹子可用于制简、造屋、做器，古人日常生活离不开它。",
+      "date_published": "2026-12-18T03:23:02.456Z",
+      "tags": [
+        "字源故事"
+      ]
+    },
+    {
+      "id": "jiagu:tu",
+      "url": "https://jiagu.diuci.com/stories/tu/",
+      "title": "兔的故事",
+      "content_text": "甲骨文「兔」突出长耳朵和短尾巴，像一只蹲着的野兔。兔子的形象活泼警觉，后来民间又把月宫里的白兔称为玉兔。",
+      "date_published": "2026-12-18T03:23:02.456Z",
+      "tags": [
+        "字源故事"
+      ]
+    },
+    {
+      "id": "jiagu:shi2",
+      "url": "https://jiagu.diuci.com/stories/shi2/",
+      "title": "豕的故事",
+      "content_text": "甲骨文「豕」像一头肚子圆滚、尾巴下垂的猪。猪是古人重要的家畜，这个字后来多作偏旁，构成「家、豪、豚」等字。",
+      "date_published": "2026-12-18T03:23:02.456Z",
+      "tags": [
+        "字源故事"
+      ]
+    }
+  ]
+}
