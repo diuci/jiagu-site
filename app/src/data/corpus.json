@@ -12035,8 +12035,8 @@
   ],
   "history": {
     "since": "2026-10-14",
-    "through": "2026-12-16",
-    "added": 5,
+    "through": "2026-12-24",
+    "added": 8,
     "days": [
       {
         "day": "2026-10-14",
@@ -12293,6 +12293,38 @@
       {
         "day": "2026-12-16",
         "id": "xing"
+      },
+      {
+        "day": "2026-12-17",
+        "id": "mu4"
+      },
+      {
+        "day": "2026-12-18",
+        "id": "nv"
+      },
+      {
+        "day": "2026-12-19",
+        "id": "ju"
+      },
+      {
+        "day": "2026-12-20",
+        "id": "jiu2"
+      },
+      {
+        "day": "2026-12-21",
+        "id": "a42"
+      },
+      {
+        "day": "2026-12-22",
+        "id": "yue"
+      },
+      {
+        "day": "2026-12-23",
+        "id": "shi2"
+      },
+      {
+        "day": "2026-12-24",
+        "id": "shen"
       }
     ],
     "chars": {
@@ -14578,6 +14610,339 @@
         "tags": [
           "星",
           "天体"
+        ],
+        "license": "public-domain",
+        "author": "佚名",
+        "era": "商",
+        "authorDied": null,
+        "authorEraEnd": -1300
+      },
+      "mu4": {
+        "id": "mu4",
+        "char": "木",
+        "type": "动植物",
+        "subtype": "植物",
+        "difficulty": 2,
+        "glyph": "动植物/mu4.png",
+        "scan": "动植物/mu4-scan.png",
+        "scanKind": "obimd",
+        "glyphFingerprint": "b6297b9468d0f9a7",
+        "strokeCount": 4,
+        "strokes": [
+          [
+            "line",
+            256,
+            130,
+            256,
+            360
+          ],
+          [
+            "line",
+            256,
+            180,
+            180,
+            150
+          ],
+          [
+            "line",
+            256,
+            180,
+            332,
+            150
+          ],
+          [
+            "line",
+            256,
+            300,
+            180,
+            330
+          ],
+          [
+            "line",
+            256,
+            300,
+            332,
+            330
+          ]
+        ],
+        "tags": [
+          "树",
+          "植物"
+        ],
+        "license": "public-domain",
+        "author": "佚名",
+        "era": "商",
+        "authorDied": null,
+        "authorEraEnd": -1300
+      },
+      "nv": {
+        "id": "nv",
+        "char": "女",
+        "type": "人体动作",
+        "subtype": "称谓",
+        "difficulty": 2,
+        "glyph": "人体动作/nv.png",
+        "scan": "人体动作/nv-scan.png",
+        "scanKind": "obimd",
+        "glyphFingerprint": "ad00f2f3eeb6ac19",
+        "strokeCount": 3,
+        "strokes": [
+          [
+            "circle",
+            256,
+            170,
+            25
+          ],
+          [
+            "line",
+            256,
+            195,
+            256,
+            290
+          ],
+          [
+            "line",
+            256,
+            235,
+            205,
+            270
+          ],
+          [
+            "line",
+            256,
+            235,
+            307,
+            270
+          ],
+          [
+            "line",
+            256,
+            290,
+            256,
+            320
+          ],
+          [
+            "line",
+            256,
+            320,
+            200,
+            320
+          ],
+          [
+            "line",
+            200,
+            320,
+            200,
+            290
+          ],
+          [
+            "line",
+            256,
+            320,
+            312,
+            320
+          ],
+          [
+            "line",
+            312,
+            320,
+            312,
+            290
+          ]
+        ],
+        "tags": [
+          "女",
+          "称谓",
+          "性别"
+        ],
+        "license": "public-domain",
+        "author": "佚名",
+        "era": "商",
+        "authorDied": null,
+        "authorEraEnd": -1300
+      },
+      "ju": {
+        "id": "ju",
+        "char": "具",
+        "type": "器物",
+        "subtype": "基本",
+        "difficulty": 1,
+        "glyph": "器物/ju.png",
+        "scan": "器物/ju-scan.png",
+        "scanKind": "obimd",
+        "glyphFingerprint": "3c99e9dda8540722",
+        "strokeCount": 8,
+        "strokes": [
+          [
+            "line",
+            256,
+            140,
+            256,
+            360
+          ],
+          [
+            "line",
+            200,
+            180,
+            312,
+            180
+          ],
+          [
+            "line",
+            230,
+            140,
+            282,
+            140
+          ]
+        ],
+        "tags": [
+          "具",
+          "器物"
+        ],
+        "license": "public-domain",
+        "author": "佚名",
+        "era": "商",
+        "authorDied": null,
+        "authorEraEnd": -1300
+      },
+      "jiu2": {
+        "id": "jiu2",
+        "char": "九",
+        "type": "数目",
+        "subtype": "基本",
+        "difficulty": 1,
+        "glyph": "数目/jiu2.png",
+        "scan": "数目/jiu2-scan.png",
+        "scanKind": "obimd",
+        "glyphFingerprint": "29bdeb6692deb862",
+        "strokeCount": 2,
+        "strokes": [
+          [
+            "line",
+            170,
+            200,
+            342,
+            200
+          ],
+          [
+            "line",
+            342,
+            200,
+            312,
+            330
+          ]
+        ],
+        "tags": [
+          "九",
+          "数目"
+        ],
+        "license": "public-domain",
+        "author": "佚名",
+        "era": "商",
+        "authorDied": null,
+        "authorEraEnd": -1300
+      },
+      "a42": {
+        "id": "a42",
+        "char": "䄆",
+        "type": "抽象",
+        "subtype": "罕见",
+        "difficulty": 3,
+        "glyph": "抽象/a42.png",
+        "scan": "抽象/a42-scan.png",
+        "scanKind": "obimd",
+        "glyphFingerprint": "3c99e9dda8540722",
+        "strokeCount": 11,
+        "strokes": [
+          [
+            "line",
+            256,
+            140,
+            256,
+            360
+          ],
+          [
+            "line",
+            200,
+            180,
+            312,
+            180
+          ],
+          [
+            "line",
+            230,
+            140,
+            282,
+            140
+          ]
+        ],
+        "tags": [
+          "䄆",
+          "罕见"
+        ],
+        "license": "public-domain",
+        "author": "佚名",
+        "era": "商",
+        "authorDied": null,
+        "authorEraEnd": -1300
+      },
+      "shi2": {
+        "id": "shi2",
+        "char": "豕",
+        "type": "动植物",
+        "subtype": "动物",
+        "difficulty": 3,
+        "glyph": "动植物/shi2.png",
+        "scan": "动植物/shi2-scan.png",
+        "scanKind": "obimd",
+        "glyphFingerprint": "f245e9a6a155fb23",
+        "strokeCount": 7,
+        "strokes": [
+          [
+            "circle",
+            246,
+            260,
+            62
+          ],
+          [
+            "circle",
+            300,
+            232,
+            26
+          ],
+          [
+            "line",
+            326,
+            232,
+            352,
+            232
+          ],
+          [
+            "line",
+            214,
+            318,
+            214,
+            352
+          ],
+          [
+            "line",
+            286,
+            318,
+            286,
+            352
+          ],
+          [
+            "line",
+            184,
+            260,
+            158,
+            272
+          ]
+        ],
+        "tags": [
+          "豕",
+          "动物",
+          "猪"
         ],
         "license": "public-domain",
         "author": "佚名",
