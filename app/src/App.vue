@@ -13,8 +13,8 @@ const tab = ref<'daily' | 'practice' | 'about'>('daily')
   <SiteHeader current-site="jiagu" />
   <div class="app">
     <nav class="tabs">
-      <button :class="{ on: tab === 'daily' }" @click="tab = 'daily'">每日题</button>
-      <button :class="{ on: tab === 'practice' }" @click="tab = 'practice'">自由练习</button>
+      <button :class="{ on: tab === 'daily' }" @click="tab = 'daily'">今日一字</button>
+      <button :class="{ on: tab === 'practice' }" @click="tab = 'practice'">随便画</button>
       <button :class="{ on: tab === 'about' }" @click="tab = 'about'">关于</button>
     </nav>
     <nav class="learn-nav" aria-label="字源学习频道">
@@ -25,7 +25,7 @@ const tab = ref<'daily' | 'practice' | 'about'>('daily')
     </nav>
 
     <main class="main dc-page-in" id="main-content" tabindex="-1">
-      <h1 class="sr-only">画甲骨 · 每日题</h1>
+      <h1 class="sr-only">画甲骨 · 今日一字</h1>
       <GameView v-if="tab !== 'about'" :key="tab" :mode="tab" @next="tab = tab" />
       <AboutView v-else />
     </main>

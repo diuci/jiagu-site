@@ -1,20 +1,41 @@
 {
   "currentSite": "jiagu",
   "shell": "spa",
-  "html": ["app/index.html"],
+  "html": [
+    "app/index.html"
+  ],
   "dist": "app/dist",
   "publicDir": "app/public",
-  "css": ["app/src/styles/main.css", "app/src/App.vue"],
-  "appFiles": ["app/src/App.vue", "app/src/main.ts", "app/src/components/AboutView.vue"],
+  "css": [
+    "app/src/styles/main.css",
+    "app/src/App.vue"
+  ],
+  "appFiles": [
+    "app/src/App.vue",
+    "app/src/main.ts",
+    "app/src/components/AboutView.vue"
+  ],
   "required": [
-    { "file": "app/src/App.vue", "needles": ["SiteHeader", "SiteFooter", "MobileTabBar", "每日题", "自由练习", "关于"] }
+    {
+      "file": "app/src/App.vue",
+      "needles": [
+        "SiteHeader",
+        "SiteFooter",
+        "MobileTabBar",
+        "今日一字",
+        "随便画",
+        "关于"
+      ]
+    }
   ],
   "seo": {
     "title": "画甲骨 · 看今字画甲骨，猜古文字 | 丢词夺理",
-    "description": "画甲骨：看今字画它的甲骨形，也可以看甲骨形猜字。每日一题、自由练习，在涂画中认识甲骨文。",
+    "description": "画甲骨：看今字画它的甲骨形，也可以看甲骨形猜字。今日一字、随便画，边涂边玩认识甲骨文。",
     "canonical": "https://jiagu.diuci.com/",
     "schemaType": "Game",
-    "bodyHtml": "<main id=\"main-content\" tabindex=\"-1\" class=\"dc-page-in seo-shell\"><h1>画甲骨</h1><p>看今字，画它的甲骨形；也可以看甲骨形猜字。每天打开练一个。</p><section><h2>每日题</h2><p>跟随当天字的标准笔顺描红，提交后对照甲骨形与今字。</p></section><section><h2>自由练习</h2><p>按字库筛选，切换画字与猜字，反复练习甲骨文识读。</p></section></main>",
-    "urls": ["https://jiagu.diuci.com/"]
+    "bodyHtml": "<main id=\"main-content\" tabindex=\"-1\" class=\"dc-page-in seo-shell\"><h1>画甲骨</h1><p>看今字，画它的甲骨形；也可以看甲骨形猜字。每天画一个字，好玩又长本领。</p><section><h2>今日一字</h2><p>跟着当天字的标准笔顺描红，提交后对照甲骨形与今字。</p></section><section><h2>随便画</h2><p>按字库筛选，切换画字与猜字，想画哪个就画哪个。</p></section></main>",
+    "urls": [
+      "https://jiagu.diuci.com/"
+    ]
   }
 }
