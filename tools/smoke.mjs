@@ -132,7 +132,7 @@ export async function run(url) {
 
     // ---- 自由练习双模式（2026-10-20 加固：store 响应式断裂正是在练习页
     // 漏掉的——每日题查 store 状态一直绿，练习页的 DOM 从没被冒烟验过）----
-    await page.evaluate(() => { [...document.querySelectorAll('.tabs button')].find((b) => b.textContent.includes('自由练习'))?.click() })
+    await page.evaluate(() => { [...document.querySelectorAll('.tabs button')].find((b) => b.textContent.includes('随便画'))?.click() })
     const hasFilter = await page.waitForSelector('.filter', { timeout: 5000 }).then(() => true).catch(() => false)
     if (!hasFilter) problems.push('练习：筛选条没渲染')
     else {
@@ -171,7 +171,7 @@ export async function run(url) {
         if (!nextOk) problems.push('练习猜字：「下一字」不可用或没重置状态')
       }
       await page.screenshot({ path: 'shots/practice.png', fullPage: true })
-      console.log('[ok] 冒烟：自由练习双模式（画字→判定→三栏；猜字→反馈→下一字）走通')
+      console.log('[ok] 冒烟：随便画双模式（画字→判定→三栏；猜字→反馈→下一字）走通')
     }
     return finish(problems, errors)
   }
