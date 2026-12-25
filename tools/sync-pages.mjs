@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const SOURCE = path.join(ROOT, 'app', 'dist')
-const GENERATED = ['.nojekyll', 'CNAME', 'favicon.svg', 'index.html', 'robots.txt', 'sitemap.xml', 'assets', 'glyphs']
+const GENERATED = ['.nojekyll', 'CNAME', 'favicon.svg', 'index.html', '404.html', 'robots.txt', 'sitemap.xml', 'assets', 'glyphs']
 const check = process.argv.includes('--check')
 
 function walk(dir) {

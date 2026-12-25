@@ -95,3 +95,21 @@ body {
 .about h2 { margin-top: 0; font-family: var(--serif); }
 .about a { color: var(--c-primary); }
 .about :is(h2, h3) { font-family: var(--serif); }
+/* ================================================================
+   v2.2（2026-12-25，第三轮 UI 归一）
+   首页「字源故事 / 六书字族 / 描红字帖 / 字源小测」四个入口原来 28px 高、
+   13px 字，和全站 44–48px 胶囊不统一；画布、选项、筛选按钮一并放大到 44px。
+   ================================================================ */
+.learn-nav { gap: 8px; margin: 2px 0 14px; }
+.learn-nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px;
+  font-family: var(--round); font-size: 15px; color: var(--ink-soft);
+  border-radius: 999px; background: var(--surface-hi);
+}
+.learn-nav a:hover, .learn-nav a:focus-visible { border-color: var(--c-primary); color: var(--c-primary); background: var(--wash-1); }
+.scan-toggle { min-height: 44px; padding: 0 18px; font-size: 15px; border-radius: 999px; }
+.bar button { min-height: 44px; padding: 0 20px; font-size: 15px; border-radius: 999px; }
+.filter button { min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 15px; }
+.filter .sep { font-size: 15px; }
+.glyph { border-radius: 16px; border: 1px solid var(--line); background: var(--surface-hi); padding: 6px; }
+.choice { border-radius: 16px; }
