@@ -60,9 +60,9 @@ function indexPage(items) {
   <span class="sc-body"><b>${esc(s.title)}</b><small>${esc(s.pinyin)} · ${esc(s.type)}</small><span>${esc(s.origin)}</span></span>
 </a>`).join('\n')
   const body = `<section class="story-hero"><nav class="crumbs" aria-label="面包屑"><a href="/">画甲骨</a><span>/</span><span>字源故事</span></nav>
-<p class="eyebrow">懂汉字 · 甲骨构形 · 字形演变 · 本义引申</p>
+<span class="dc-kicker">画甲骨 · 字源故事</span>
 <h1>字源故事</h1><p class="lead">${items.length} 个字，从甲骨文的一笔一画讲起：它原来画的是什么，后来怎么变成今天的写法，又怎样走进成语和诗句。</p></section>
-<section class="story-list"><h2>全部 ${items.length} 篇</h2><div class="story-grid">${cards}</div></section>
+<section class="story-list dc-prose"><h2>全部 ${items.length} 篇</h2><div class="story-grid">${cards}</div></section>
 <p class="story-more">想动手写一写？去 <a href="https://handle.diuci.com/">汉兜</a> 猜字，去 <a href="https://zimi.diuci.com/book/lamp/">猜灯谜·灯谜</a> 看灯谜，或回 <a href="/">画甲骨</a> 画一个字。</p>`
   return shell({
     title: `字源故事 · ${items.length} 个汉字从甲骨文讲起 | 画甲骨 · 丢词夺理`,
@@ -79,17 +79,17 @@ function detailPage(s, idx, items, gushi = null) {
   const glyphUrl = encodeURI(`/glyphs/${s.glyph || s.type + '/' + s.charId + '.png'}`)
   const idioms = (s.idioms || []).map((x) => `<span class="pill">${esc(x)}</span>`).join('')
   const related = gushiRelated(s, gushi)
-  const body = `<article class="story-article">
+  const body = `<article class="story-article dc-prose">
 <nav class="crumbs" aria-label="面包屑"><a href="/">画甲骨</a><span>/</span><a href="/stories/">字源故事</a><span>/</span><span>${esc(s.title)}</span></nav>
 <header class="story-head">
   <div class="story-glyph"><img src="${glyphUrl}" alt="「${esc(s.char)}」的甲骨文字形" width="160" height="160" loading="eager"></div>
-  <div><p class="eyebrow">${esc(s.type)} · 字源故事</p><h1>${esc(s.title)}</h1><p class="py">拼音：${esc(s.pinyin)} · 今字：${esc(s.char)}</p><p class="story-lead">${esc(s.story)}</p><div class="dc-toolbar"><button class="dc-button dc-fav-btn" type="button" data-dc-fav="${esc(JSON.stringify({ type: 'story', id: s.charId, title: s.title, url: `/stories/${s.charId}/`, sub: '字源故事' }))}" data-dc-fav-text aria-pressed="false">收藏</button><button class="dc-button dc-fav-btn" type="button" data-dc-review="${esc(JSON.stringify({ type: 'story', id: s.charId, title: s.title, url: `/stories/${s.charId}/`, sub: '字源故事' }))}" data-dc-review-text aria-pressed="false">要复习</button><span class="dc-sr-only" data-dc-learning="${esc(JSON.stringify({ type: 'story', id: s.charId, title: s.title, url: `/stories/${s.charId}/`, sub: '字源故事' }))}"></span><span class="dc-badge">字源故事</span></div></div>
+  <div><span class="dc-kicker">${esc(s.type)} · 字源故事</span><h1>${esc(s.title)}</h1><p class="py">拼音：${esc(s.pinyin)} · 今字：${esc(s.char)}</p><p class="story-lead">${esc(s.story)}</p><div class="dc-toolbar"><button class="dc-button dc-fav-btn" type="button" data-dc-fav="${esc(JSON.stringify({ type: 'story', id: s.charId, title: s.title, url: `/stories/${s.charId}/`, sub: '字源故事' }))}" data-dc-fav-text aria-pressed="false">收藏</button><button class="dc-button dc-fav-btn" type="button" data-dc-review="${esc(JSON.stringify({ type: 'story', id: s.charId, title: s.title, url: `/stories/${s.charId}/`, sub: '字源故事' }))}" data-dc-review-text aria-pressed="false">要复习</button><span class="dc-sr-only" data-dc-learning="${esc(JSON.stringify({ type: 'story', id: s.charId, title: s.title, url: `/stories/${s.charId}/`, sub: '字源故事' }))}"></span><span class="dc-badge">字源故事</span></div></div>
 </header>
 <section><h2>甲骨构形</h2><p>${esc(s.oracle)}。</p></section>
 <section><h2>字形演变</h2><p>${esc(s.evolution)}</p></section>
 <section class="two-col"><div><h2>本义</h2><p>${esc(s.origin)}</p></div><div><h2>引申义</h2><p>${esc(s.extension)}</p></div></section>
 <section><h2>相关成语</h2><p class="pills">${idioms || '—'}</p></section>
-<section><h2>相关诗句</h2><blockquote class="poem-quote">${esc(s.poem)}</blockquote></section>
+<section><h2>相关诗句</h2><blockquote class="dc-quote">${esc(s.poem)}</blockquote></section>
 <nav class="story-pager" aria-label="前后篇">
   <a href="/stories/">← 全部字源故事</a>
   ${prev ? `<a href="/stories/${esc(prev.charId)}/">上一字：${esc(prev.char)}</a>` : '<span></span>'}

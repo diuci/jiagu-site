@@ -9,7 +9,7 @@
     "prebuild": "npm run check:core && npm run sync:core && npm run gen:extras",
     "gen:extras": "node tools/gen-extras.mjs",
     "check:extras": "node tools/gen-extras.mjs --check",
-    "build": "node tools/seo.mjs && vite build && node tools/seo.mjs --check",
+    "build": "node tools/seo.mjs && vite build && node ../diuci-core/tools/write-404.mjs --out=app/dist --site=jiagu && node tools/seo.mjs --check",
     "typecheck": "tsc --noEmit -p app/tsconfig.json",
     "sync:core": "node ../diuci-core/tools/sync.mjs --target .",
     "check:seo": "node tools/seo.mjs --check",
