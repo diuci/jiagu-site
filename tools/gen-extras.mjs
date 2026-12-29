@@ -119,7 +119,7 @@ function buildFamilies() {
   </article>`).join('\n')
   const body = `<nav class="crumbs" aria-label="面包屑"><a href="/">画甲骨</a><span>/</span><span>六书字族</span></nav>
 <section class="story-hero">
-  <p class="eyebrow">六书 · 部首 · 字族</p>
+  <p class="dc-kicker">六书 · 部首 · 字族</p>
   <h1>六书字族</h1>
   <p class="lead">把 ${chars.length} 个甲骨字按「天象、山川、人体、器物、兵戈、礼玉」等 50 个字族重新串起来：同一族里，往往能看到同一个偏旁、同一种造字思路，或同一段先民生活。本页覆盖 ${covered.size} 个不同字，点每个字可读字源故事。</p>
   <div class="dc-toolbar"><a class="dc-button" href="/zitie/">去描红字帖</a><a class="dc-button" href="/quiz/">做 100 题字源小测</a></div>
@@ -184,7 +184,7 @@ function buildZitie() {
 </script>`
   const body = `<nav class="crumbs" aria-label="面包屑"><a href="/">画甲骨</a><span>/</span><span>描红字帖</span></nav>
 <section class="story-hero no-print">
-  <p class="eyebrow">可打印 · A4 · 100 页</p>
+  <p class="dc-kicker">可打印 · A4 · 100 页</p>
   <h1>甲骨描红字帖</h1>
   <p class="lead">100 页 A4 字帖，每页 6 个字：左边是甲骨字形供描摹，右边是田字格练写今字。直接点「打印本页」交给浏览器打印，不下载 PDF、不装插件。</p>
   <div class="zt-controls no-print">
@@ -192,7 +192,7 @@ function buildZitie() {
     <input id="zt-page" type="number" min="1" max="100" value="1" aria-label="页码">
     <span id="zt-counter">第 1 / 100 页</span>
     <button type="button" class="dc-button" id="zt-next">下一页</button>
-    <button type="button" class="dc-chip" id="zt-go">跳转</button>
+    <button type="button" class="dc-button" id="zt-go">跳转</button>
     <button type="button" class="dc-button" id="zt-print">打印本页</button>
   </div>
   <p class="dim">也可以直接在网址后加 <code>?page=12</code> 打开指定页；全部 100 页共编排 ${lessons.reduce((a, l) => a + l.chars.length, 0)} 个字位。</p>
@@ -294,14 +294,14 @@ function buildQuiz() {
 </script>`
   const body = `<nav class="crumbs" aria-label="面包屑"><a href="/">画甲骨</a><span>/</span><span>字源小测</span></nav>
 <section class="story-hero">
-  <p class="eyebrow">100 题 · 看图选字 · 看字选形</p>
+  <p class="dc-kicker">100 题 · 看图选字 · 看字选形</p>
   <h1>字源小测</h1>
   <p class="lead">从「画甲骨」${chars.length} 个字库里抽出 100 道题：60 道看甲骨形选今字，40 道看今字选甲骨形。答完立刻看答案与字类，并可直接跳去读该字的字源故事。不登录、不排名，成绩只在本页显示。</p>
 </section>
 <section class="quiz-wrap">
-  <div class="quiz-hud"><span id="q-progress">准备中</span><span>答对 <b id="q-score">0</b> 题</span><button type="button" class="dc-chip" id="q-restart">重新洗牌</button></div>
+  <div class="quiz-hud"><span id="q-progress">准备中</span><span>答对 <b id="q-score">0</b> 题</span><button type="button" class="dc-button" id="q-restart">重新洗牌</button></div>
   <div id="q-card" class="quiz-card" aria-live="polite">题目加载中…</div>
-  <button type="button" class="btn-main q-next" id="q-next" hidden>下一题 →</button>
+  <button type="button" class="dc-button dc-button--lg q-next" id="q-next" hidden>下一题 →</button>
 </section>
 <p class="story-license">题库由本站字库快照自动生成（CC BY 4.0）；字形图来自「画甲骨」内容仓，逐字许可见各字条。</p>`
   return page({

@@ -200,9 +200,9 @@ function nextChar() {
 <style scoped>
 .filter, .levels { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
 .filter button, .levels button {
-  min-height:36px; padding: 6px 12px; border: 1px solid var(--line); border-radius:10px;
+  min-height:44px; padding: 0 16px; border: 1px solid var(--line); border-radius:999px;
   background: var(--surface-hi); color: var(--ink);
-  font-size: 14px; cursor: pointer; font-family: var(--round);
+  font-size: 15px; cursor: pointer; font-family: var(--round);
 }
 .filter button.on, .levels button.on { background: var(--c-primary); border-color: var(--c-primary); color: var(--paper); }
 .filter .sep { margin-left: 10px; color: var(--ink-faint); }
@@ -210,12 +210,12 @@ function nextChar() {
 .big { font-family: var(--serif); font-size: 34px; color: var(--c-primary); }
 .tri { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
 .tri figure { margin: 0; text-align: center; }
-.tri-img { width: 96px; height: 96px; object-fit: contain; background: var(--paper-2); border-radius: 8px; border: 1px solid var(--line); }
-figcaption { font-size: 12px; color: var(--ink-faint); margin-top: 4px; }
+.tri-img { width: 96px; height: 96px; object-fit: contain; background: var(--paper-2); border-radius: var(--radius-sm); border: 1px solid var(--line); }
+figcaption { font-size: 13px; color: var(--ink-faint); margin-top: 4px; }
 .sim { color: var(--ink-faint); font-size: 13px; }
 .img-error { margin: 0 0 10px; color: var(--c-primary); font-size: 14px; }
-.img-error button {
-  min-height: 36px; padding: 4px 10px; border: 1px solid var(--c-primary); border-radius: 8px;
+.img-error button { display:inline-flex; align-items:center;
+  min-height: 44px; padding: 0 16px; border: 1px solid var(--c-primary); border-radius: 999px; font-size: 14px;
   background: var(--paper); color: var(--c-primary); cursor: pointer; font-family: var(--round);
 }
 </style>
