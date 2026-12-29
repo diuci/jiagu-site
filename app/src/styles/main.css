@@ -30,13 +30,13 @@ body {
 .learn-nav { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0 0 14px; }
 .learn-nav a {
   font-size: 13px; line-height: 1.4; padding: 5px 11px; border-radius: 999px;
-  border: 1px solid var(--line); background: var(--surface-hi); color: var(--muted);
+  border: 1px solid var(--line); background: var(--surface-hi); color: var(--ink-soft);
   text-decoration: none; transition: border-color .15s, color .15s;
 }
 .learn-nav a:hover, .learn-nav a:focus-visible { border-color: var(--c-primary); color: var(--c-primary); }
 .tabs button {
-  flex: 1; padding: 10px 0; border: 1px solid var(--line);
-  background: var(--surface-hi); color: var(--ink); border-radius: 8px;
+  flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 12px; border: 1px solid var(--line);
+  background: var(--surface-hi); color: var(--ink); border-radius: 999px;
   font-size: 15px; cursor: pointer; font-family: var(--round);
   transition: border-color .18s, color .18s;
 }

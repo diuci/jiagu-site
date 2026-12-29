@@ -215,7 +215,7 @@ function submit() {
   max-width: 360px;
   aspect-ratio: 1;
   border: 1.5px dashed var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: var(--paper-2);
   touch-action: none;
   cursor: crosshair;
@@ -223,9 +223,9 @@ function submit() {
 .draw:focus-visible { outline: 2px solid var(--c-primary); outline-offset: 2px; }
 .tools { display: flex; gap: 10px; }
 .tbtn {
-  min-height:var(--dc-tap-h); padding:8px 16px; border: 1px solid var(--line); border-radius:12px;
+  display:inline-flex; align-items:center; justify-content:center; min-height:var(--dc-tap-h); padding:0 20px; border: 1px solid var(--line); border-radius:999px;
   background: var(--surface-hi); color: var(--ink);
-  font-size: 14px; cursor: pointer; font-family: var(--round);
+  font-size: 15px; cursor: pointer; font-family: var(--round);
 }
 .tbtn:hover:not(:disabled) { border-color: var(--c-primary); color: var(--c-primary); }
 .tbtn:disabled { opacity: .5; cursor: default; }
