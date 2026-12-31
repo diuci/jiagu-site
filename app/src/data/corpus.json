@@ -12035,8 +12035,8 @@
   ],
   "history": {
     "since": "2026-10-14",
-    "through": "2026-12-24",
-    "added": 8,
+    "through": "2026-12-29",
+    "added": 5,
     "days": [
       {
         "day": "2026-10-14",
@@ -12325,6 +12325,26 @@
       {
         "day": "2026-12-24",
         "id": "shen"
+      },
+      {
+        "day": "2026-12-25",
+        "id": "zhou"
+      },
+      {
+        "day": "2026-12-26",
+        "id": "wan"
+      },
+      {
+        "day": "2026-12-27",
+        "id": "a23"
+      },
+      {
+        "day": "2026-12-28",
+        "id": "yu"
+      },
+      {
+        "day": "2026-12-29",
+        "id": "mu4"
       }
     ],
     "chars": {
@@ -14943,6 +14963,87 @@
           "豕",
           "动物",
           "猪"
+        ],
+        "license": "public-domain",
+        "author": "佚名",
+        "era": "商",
+        "authorDied": null,
+        "authorEraEnd": -1300
+      },
+      "wan": {
+        "id": "wan",
+        "char": "万",
+        "type": "数目",
+        "subtype": "基本",
+        "difficulty": 1,
+        "glyph": "数目/wan.png",
+        "scan": "数目/wan-scan.png",
+        "scanKind": "obimd",
+        "glyphFingerprint": "534247538652f644",
+        "strokeCount": 3,
+        "strokes": [
+          [
+            "line",
+            170,
+            200,
+            342,
+            200
+          ],
+          [
+            "line",
+            342,
+            200,
+            342,
+            330
+          ],
+          [
+            "line",
+            256,
+            200,
+            256,
+            330
+          ]
+        ],
+        "tags": [
+          "万",
+          "数目"
+        ],
+        "license": "public-domain",
+        "author": "佚名",
+        "era": "商",
+        "authorDied": null,
+        "authorEraEnd": -1300
+      },
+      "a23": {
+        "id": "a23",
+        "char": "㪅",
+        "type": "抽象",
+        "subtype": "罕见",
+        "difficulty": 3,
+        "glyph": "抽象/a23.png",
+        "scan": "抽象/a23-scan.png",
+        "scanKind": "obimd",
+        "glyphFingerprint": "f221429c17e45bc5",
+        "strokeCount": 9,
+        "strokes": [
+          [
+            "rect",
+            200,
+            170,
+            312,
+            330
+          ],
+          [
+            "line",
+            230,
+            256,
+            282,
+            256
+          ]
+        ],
+        "tags": [
+          "㪅",
+          "罕见"
         ],
         "license": "public-domain",
         "author": "佚名",
